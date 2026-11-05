@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Fear of Being Too Much &mdash; DHANANJAY A P</title>
+  <link rel="icon" type="image/png" href="profile.png">
+
+  <!-- Modern Clean Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-color: #090a0f;
+      --card-bg: #111218;
+      --card-inner: #161822;
+      --text-main: #f4f4f7;
+      --text-muted: #9496a1;
+      --text-subtle: #626470;
+      --border-color: #212330;
+      --border-focus: #ff5500;
+      --accent-color: #ff2a00;
+      --accent-hover: #d92000;
+      --accent-orange: #ff6a00;
+      --accent-yellow: #ffb703;
+      --accent-blue: #0091ff;
+      --tag-bg: #161822;
+      --tag-border: #212330;
+      --badge-bg: rgba(255, 106, 0, 0.12);
+      --badge-text: #ff6a00;
+      --nav-bg: rgba(9, 10, 15, 0.92);
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-color: #fafafc;
+      --card-bg: #ffffff;
+      --card-inner: #f4f4f7;
+      --text-main: #0c0d12;
+      --text-muted: #555765;
+      --text-subtle: #8b8d99;
+      --border-color: #e5e6ee;
+      --border-focus: #ff5500;
+      --tag-bg: #f4f4f7;
+      --tag-border: #e5e6ee;
+      --badge-bg: #fff0ea;
+      --badge-text: #e62810;
+      --nav-bg: rgba(250, 250, 252, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* =========================================================
+       STRICT VIEW-ONLY & COPY-PREVENTION MEASURES
+       ========================================================= */
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.85;
+      transition: background-color 0.25s, color 0.25s;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+
+      /* Disable text selection across entire document */
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+    }
+
+    /* Prevent dragging images and elements */
+    img, svg, a, div, p, span, h1, h2, h3, h4 {
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+
+    /* Reading Progress Bar */
+    #progressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, #ff2a00, #ff6a00, #ffb703);
+      width: 0%;
+      z-index: 99999;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Ambient Spotlight Torch */
+    .spotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mouse-x, 50vw) var(--mouse-y, 30vh), rgba(255, 106, 0, 0.045) 0%, transparent 60%);
+      z-index: 1;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+      padding: 0.85rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .back-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      color: var(--accent-orange);
+      border-color: var(--accent-orange);
+      background: var(--tag-bg);
+    }
+
+    .security-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+      background: rgba(255, 183, 3, 0.1);
+      border: 1px solid rgba(255, 183, 3, 0.35);
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .status-dot-blink {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-yellow);
+      box-shadow: 0 0 8px var(--accent-yellow);
+      animation: blinkDot 1.8s infinite ease-in-out;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .theme-toggle {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-orange);
+    }
+
+    /* Article Container */
+    .article-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 6rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header */
+    .article-header {
+      margin-bottom: 2.75rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .article-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: var(--badge-bg);
+      color: var(--accent-orange);
+      border: 1px solid rgba(255, 106, 0, 0.25);
+      margin-bottom: 1.25rem;
+    }
+
+    .article-title {
+      font-size: clamp(2rem, 5.5vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+    }
+
+    .article-subtitle {
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      font-weight: 500;
+      color: var(--accent-yellow);
+      margin-bottom: 1.75rem;
+      line-height: 1.5;
+    }
+
+    .article-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-separator {
+      color: var(--border-color);
+    }
+
+    /* Essay Content Typography */
+    .essay-body {
+      font-size: 1.12rem;
+      line-height: 1.95;
+      color: var(--text-main);
+    }
+
+    .essay-body p {
+      margin-bottom: 1.85rem;
+    }
+
+    .lead-paragraph {
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.85;
+      color: var(--text-main);
+      border-left: 3px solid var(--accent-orange);
+      padding-left: 1.25rem;
+      margin: 2rem 0;
+      background: rgba(255, 106, 0, 0.035);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .section-headline {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 3.5rem 0 1.25rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-headline-num {
+      font-family: var(--font-mono);
+      color: var(--accent-orange);
+      font-size: 1.3rem;
+    }
+
+    .subsection-headline {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 2.25rem 0 0.85rem;
+      color: var(--text-main);
+    }
+
+    /* Core Concepts Callout Grid */
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2.25rem 0 3rem;
+    }
+
+    @media (max-width: 680px) {
+      .concepts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .concept-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .concept-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent-orange);
+    }
+
+    .concept-title {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .concept-desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* Quote / Callout Box */
+    .observation-callout {
+      background: var(--card-inner);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-yellow);
+      border-radius: 0 10px 10px 0;
+      padding: 1.5rem 1.75rem;
+      margin: 2.25rem 0;
+    }
+
+    .callout-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-yellow);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .callout-text {
+      font-size: 1.08rem;
+      font-style: italic;
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    /* =========================================================
+       CUSTOM BESPOKE DIAGRAMS & ILLUSTRATIONS (MATCHING PDF)
+       ========================================================= */
+    .diagram-figure {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2.25rem 1.75rem 1.5rem;
+      margin: 3rem 0;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .diagram-caption {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border-color);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Figure 1: The Want vs What You Say */
+    .want-vs-say-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding: 1.5rem 0;
+    }
+
+    .bubble-want {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-blue);
+      background: rgba(0, 145, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      box-shadow: 0 0 35px rgba(0, 145, 255, 0.18);
+    }
+
+    .bubble-want-text {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 1.02rem;
+      line-height: 1.35;
+    }
+
+    .transition-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .bridge-arrow {
+      font-size: 1.4rem;
+      color: var(--accent-orange);
+    }
+
+    .bubble-say {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--text-subtle);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .want-labels-row {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      margin-top: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Figure 2: Your Feed vs Everyone Else */
+    .feed-comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.25rem 0;
+    }
+
+    @media (max-width: 680px) {
+      .feed-comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feed-panel {
+      background: var(--card-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .feed-panel-title {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .feed-circles-cluster {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .top-sliver-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-blue);
+      background: rgba(0, 145, 255, 0.15);
+      box-shadow: 0 0 15px rgba(0, 145, 255, 0.35);
+    }
+
+    .everyone-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      margin: 1rem 0 1.5rem;
+      max-width: 260px;
+    }
+
+    .normal-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .feed-panel-footer {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: auto;
+    }
+
+    /* Figure 3: Empty Room */
+    .empty-room-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 0 0.5rem;
+    }
+
+    .stage-speaker {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(0, 145, 255, 0.08);
+      border: 1px solid rgba(0, 145, 255, 0.3);
+      padding: 0.75rem 1.25rem;
+      border-radius: 30px;
+      margin-bottom: 2rem;
+    }
+
+    .speaker-icon {
+      font-size: 1.25rem;
+      color: var(--accent-blue);
+    }
+
+    .speaker-quote {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .empty-chairs-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 12px;
+      max-width: 380px;
+      margin-bottom: 1.25rem;
+    }
+
+    .chair-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1.5px dashed var(--border-color);
+      background: transparent;
+    }
+
+    /* Figure 4: The Loop Diagram */
+    .loop-flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .loop-flow-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .loop-node {
+      background: var(--card-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .loop-node-highlight {
+      border-color: var(--accent-blue);
+      background: rgba(0, 145, 255, 0.08);
+      box-shadow: 0 0 15px rgba(0, 145, 255, 0.15);
+    }
+
+    .loop-node-step {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.75rem;
+      color: var(--accent-orange);
+      margin-bottom: 0.35rem;
+    }
+
+    .loop-reconnect-bar {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-yellow);
+      background: rgba(255, 183, 3, 0.08);
+      border: 1px dashed rgba(255, 183, 3, 0.35);
+      padding: 0.65rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* Think it through (Questions) */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1.75rem 0 2.5rem;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .question-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--card-inner);
+      border: 1.5px solid var(--accent-orange);
+      color: var(--accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .question-text {
+      font-size: 1.02rem;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* Mini Experiment Box */
+    .experiment-card {
+      background: linear-gradient(135deg, rgba(255, 42, 0, 0.06), rgba(255, 106, 0, 0.1));
+      border: 1.5px solid var(--accent-orange);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 10px 30px rgba(255, 106, 0, 0.12);
+    }
+
+    .experiment-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.65rem;
+    }
+
+    .experiment-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.65rem;
+    }
+
+    .experiment-body {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    /* Related Psychological Theories */
+    .theories-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin: 1.5rem 0 3rem;
+    }
+
+    .theory-pill {
+      background: var(--card-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.65rem 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theory-pill i {
+      color: var(--accent-yellow);
+    }
+
+    /* Floating Protection Warning Toast */
+    .security-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: #0d0f18;
+      border: 1.5px solid var(--accent-orange);
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 106, 0, 0.35);
+      z-index: 100000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .security-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-family: var(--font-mono);
+    }
+
+    /* Creature Runner Track */
+    .creature-track {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100vw;
+      height: 140px;
+      pointer-events: none;
+      z-index: 99990;
+      overflow: visible;
+    }
+
+    .creature-runner {
+      position: absolute;
+      bottom: 12px;
+      left: -140px;
+      width: 78px;
+      height: 60px;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      display: none;
+      z-index: 99991;
+    }
+
+    .creature-runner.active {
+      display: block;
+      animation: runAcross 9s linear forwards;
+    }
+
+    .creature-sprite {
+      width: 100%;
+      height: auto;
+      transform: scaleX(-1);
+      filter: drop-shadow(0 4px 10px rgba(255, 106, 0, 0.45));
+    }
+
+    @keyframes runAcross {
+      0% { left: -140px; }
+      100% { left: calc(100vw + 140px); }
+    }
+
+    .creature-bubble {
+      position: absolute;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0d0e14;
+      border: 1.5px solid var(--accent-orange);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s;
+    }
+
+    .creature-bubble.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* =========================================================
+       PRINT STYLESHEET (PREVENTS PRINTING / SAVE AS PDF)
+       ========================================================= */
+    @media print {
+      body * {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      body::before {
+        content: "PROTECTED ESSAY: Copyright (c) 2026 DHANANJAY A P. All rights reserved. Printing, reproducing, and downloading this document are strictly prohibited.";
+        display: block !important;
+        font-family: sans-serif;
+        font-size: 16pt;
+        font-weight: bold;
+        text-align: center;
+        margin: 8rem 2rem;
+        color: #222;
+        line-height: 1.6;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="handleProtectedAction(event, 'Right-click and inspecting are disabled on this document.')">
+
+  <!-- Ambient Spotlight Torch -->
+  <div class="spotlight"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="progressBar"></div>
+
+  <!-- Sticky Navbar -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="back-btn">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Return to Portfolio</span>
+        </a>
+        <div class="security-status-badge">
+          <span class="status-dot-blink"></span>
+          <span>VIEW-ONLY MODE &bull; REPRODUCTION RESTRICTED</span>
+        </div>
+      </div>
+      <div>
+        <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon"></i>
+          <span id="themeText">Light</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Article Viewport -->
+  <main class="article-wrap">
+
+    <!-- Header Section -->
+    <header class="article-header">
+      <div class="article-eyebrow">
+        <i class="fa-solid fa-brain"></i> Human Psychology &amp; Behavioral Science
+      </div>
+      <h1 class="article-title">The Fear of Being Too Much</h1>
+      <p class="article-subtitle">Gen Z, ambition, comparison and self-censorship</p>
+      
+      <div class="article-meta-bar">
+        <span class="meta-item"><i class="fa-solid fa-user-pen"></i> DHANANJAY A P</span>
+        <span class="meta-separator">&bull;</span>
+        <span class="meta-item"><i class="fa-regular fa-calendar"></i> NOVEMBER 2026</span>
+        <span class="meta-separator">&bull;</span>
+        <span class="meta-item"><i class="fa-solid fa-hourglass-half"></i> 6 MIN READ</span>
+        <span class="meta-separator">&bull;</span>
+        <span class="meta-item" style="color: var(--accent-yellow);"><i class="fa-solid fa-shield-halved"></i> VIEW-ONLY SECURE ESSAY</span>
+      </div>
+    </header>
+
+    <!-- Main Essay Body -->
+    <article class="essay-body">
+
+      <!-- Opening Thought -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">00 //</span> The thought I want to begin with
+      </h2>
+      
+      <p>
+        There is something strange about the way we talk about ambition. We are constantly told to dream big, work hard, and become something. But when it comes to admitting what we actually want, many of us become careful with our words. We make the dream sound smaller than it is. Sometimes we even convince ourselves that it was never that important.
+      </p>
+
+      <div class="lead-paragraph">
+        The central idea of this essay is that this may not be a lack of ambition. It can be a fear of being seen wanting too much. The moment we say a desire out loud, we make ourselves vulnerable to other people’s opinions &mdash; and to the possibility that we may not achieve it.
+      </div>
+
+      <!-- Core Ideas To Keep In Mind -->
+      <h3 class="subsection-headline">A few ideas to keep in mind</h3>
+      <div class="concepts-grid">
+        <div class="concept-card">
+          <div class="concept-title"><i class="fa-solid fa-eye"></i> Fear of being too much</div>
+          <div class="concept-desc">The discomfort of wanting something bigger than what we think people expect from us.</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-title"><i class="fa-solid fa-umbrella"></i> Embarrassment insurance</div>
+          <div class="concept-desc">Making a goal sound unimportant so that failure, if it happens, feels less embarrassing.</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-title"><i class="fa-solid fa-compress"></i> Pre-emptive shrinkage</div>
+          <div class="concept-desc">Reducing or mocking our own ambition before someone else gets the chance to question it.</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-title"><i class="fa-solid fa-users-viewfinder"></i> Internalised audience</div>
+          <div class="concept-desc">The imaginary group of people whose judgement we carry in our minds, even when nobody is around.</div>
+        </div>
+      </div>
+
+      <!-- Section 1 -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">01 //</span> We don't always admit what we really want
+      </h2>
+
+      <p>
+        Think about how differently we describe a goal depending on who is listening. A project that matters deeply to us becomes <em>'just a small idea'</em>. A person we think about often is described as someone we barely care about. A personal goal is presented as something we are doing casually.
+      </p>
+
+      <p>
+        Why do we do this? Maybe the fear is not in the desire itself, but in what might follow after admitting it. Someone may laugh, question our ability, or silently think that we are aiming beyond our level. Even if nobody actually says anything, we may imagine their reaction so clearly that we begin judging ourselves first.
+      </p>
+
+      <p>
+        That is where the idea of <strong>embarrassment insurance</strong> comes in. If I keep saying that I do not care much, then not achieving the goal might hurt less &mdash; at least that is what I tell myself. But there is a cost: I may start treating something meaningful as if it does not matter.
+      </p>
+
+      <div class="observation-callout">
+        <div class="callout-label">My Observation</div>
+        <div class="callout-text">
+          &ldquo;Sometimes we are not lowering the goal because it is unrealistic. We are lowering the way we speak about it because being openly hopeful feels uncomfortable.&rdquo;
+        </div>
+      </div>
+
+      <!-- Figure 1: The Want vs What You Say -->
+      <figure class="diagram-figure">
+        <div class="want-vs-say-container">
+          <div class="bubble-want">
+            <span class="bubble-want-text">&ldquo;I am going to be huge&rdquo;</span>
+          </div>
+          <div class="transition-bridge">
+            <span>embarrassment insurance</span>
+            <span class="bridge-arrow">&rarr;</span>
+          </div>
+          <div class="bubble-say">
+            <i class="fa-regular fa-circle-dot" style="color: var(--text-subtle);"></i>
+          </div>
+        </div>
+        <div class="want-labels-row">
+          <span style="color: var(--accent-blue);">[ What you want ]</span>
+          <span style="color: var(--text-muted);">[ What you say: a side project ]</span>
+        </div>
+        <figcaption class="diagram-caption">
+          Illustration &bull; The Want You Feel vs What You Say Out Loud
+        </figcaption>
+      </figure>
+
+      <!-- Section 2 -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">02 //</span> Part 2: The hall of mirrors (your feed is not your friend)
+      </h2>
+
+      <p>
+        <strong>Then vs now:</strong> Rich, brilliant, gorgeous people have always existed. You just heard about them from a distance, so you could shrug and get on with your life. Peace was easy when the competition was invisible.
+      </p>
+
+      <p>
+        <strong>What the feed did:</strong> It dragged the richest, fittest, most celebrated people on the planet into your pocket and lined them up in a scroll that never ends. Congratulations: you now compare yourself to the top sliver of humanity before breakfast.
+      </p>
+
+      <p>
+        <strong>The part you keep forgetting:</strong> Almost nobody lives like that. Those people are caught on their best day, in their best light, placed in front of you on purpose. You know this, and you still feel it. Knowing doesn't fix it.
+      </p>
+
+      <p>
+        <strong>How wanting turns into &ldquo;I'm behind&rdquo;:</strong> Everyone up there looks like they got it effortlessly, so the fact that you're still reaching feels like proof you started late. Now admitting a want costs you twice: you confess a big want and that you're behind on it. The essay's image is turning up to a race everyone else finished years ago.
+      </p>
+
+      <!-- Figure 2: Feed vs Everyone Else -->
+      <figure class="diagram-figure">
+        <div class="feed-comparison-grid">
+          
+          <div class="feed-panel">
+            <div class="feed-panel-title" style="color: var(--accent-blue);">
+              <i class="fa-solid fa-mobile-screen"></i> Your Feed
+            </div>
+            <div class="feed-circles-cluster">
+              <div class="top-sliver-circle"></div>
+              <div class="top-sliver-circle"></div>
+              <div class="top-sliver-circle"></div>
+            </div>
+            <div class="feed-panel-footer">
+              best day, best light, on purpose
+            </div>
+          </div>
+
+          <div class="feed-panel">
+            <div class="feed-panel-title" style="color: var(--text-muted);">
+              <i class="fa-solid fa-users"></i> Everyone Else
+            </div>
+            <div class="everyone-grid">
+              <div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div>
+              <div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div>
+              <div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div>
+              <div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div>
+              <div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div>
+              <div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div><div class="normal-dot"></div>
+            </div>
+            <div class="feed-panel-footer">
+              most people, most days
+            </div>
+          </div>
+
+        </div>
+        <figcaption class="diagram-caption">
+          Illustration &bull; Your Feed Shows the Top Sliver of People, Not the Crowd
+        </figcaption>
+      </figure>
+
+      <!-- Section 3 -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">03 //</span> Making fun of our own dreams first
+      </h2>
+
+      <p>
+        There is a particular kind of sentence people use when they care about something but do not want others to notice how much: <em>'It's probably not going to work'</em>, <em>'It's nothing serious'</em> or <em>'I'm only trying it out.'</em>
+      </p>
+
+      <p>
+        At first, this can look like humour or realism. But sometimes it is a way of protecting ourselves. If I make the joke about my own dream first, nobody else can surprise me with it. I get to control the embarrassment.
+      </p>
+
+      <p>
+        The irony is that the judgement we were trying to avoid has already entered our own thinking. We become the person who questions the dream before it has had a fair chance. It is almost as if we reject our own ambition in advance so that rejection from someone else will not feel as powerful.
+      </p>
+
+      <p>
+        Still, not every cautious statement is self-sabotage. Sometimes a goal genuinely needs to be reconsidered, planned or adjusted. The important difference is whether I am being honest about the difficulty, or dismissing the goal only because I am afraid of being judged.
+      </p>
+
+      <!-- Section 4 -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">04 //</span> What does it cost to keep making ourselves smaller?
+      </h2>
+
+      <p>
+        If I keep telling myself that something is not important, I may eventually stop giving it the attention it needs. The explanation I used to protect myself can slowly become the way I actually live.
+      </p>
+
+      <p>
+        There is also a strange possibility that the audience we fear is not paying as much attention as we imagine. Other people are usually occupied with their own insecurities, plans, and opinions. Some may judge us, of course; it would be unrealistic to say nobody ever does. But we can give an imagined reaction far more power than it deserves.
+      </p>
+
+      <p>
+        The trade-off is worth thinking about. We avoid a short moment of awkwardness by hiding what we want, but that choice can keep us from trying for a long time. The embarrassment of admitting a goal may pass. The question of what could have happened if we had tried may remain.
+      </p>
+
+      <p>
+        I don't think the lesson is that every desire must be announced loudly or that every dream must be pursued without questioning it. It is more about being honest with ourselves first. We can be realistic about the work, limits, and uncertainty without pretending that the goal means nothing.
+      </p>
+
+      <!-- Figure 3: Empty Room -->
+      <figure class="diagram-figure">
+        <div class="empty-room-container">
+          <div class="stage-speaker">
+            <span class="speaker-icon"><i class="fa-solid fa-person"></i></span>
+            <span class="speaker-quote">&ldquo;Realistically, it is a long shot.&rdquo;</span>
+          </div>
+          
+          <div class="empty-chairs-grid">
+            <div class="chair-box"></div><div class="chair-box"></div><div class="chair-box"></div><div class="chair-box"></div>
+            <div class="chair-box"></div><div class="chair-box"></div><div class="chair-box"></div><div class="chair-box"></div>
+            <div class="chair-box"></div><div class="chair-box"></div><div class="chair-box"></div><div class="chair-box"></div>
+            <div class="chair-box"></div><div class="chair-box"></div><div class="chair-box"></div><div class="chair-box"></div>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-subtle); margin-top: 0.5rem;">
+            Nobody in the audience
+          </div>
+        </div>
+        <figcaption class="diagram-caption">
+          Illustration &bull; You Are Playing It Safe for an Empty Room
+        </figcaption>
+      </figure>
+
+      <!-- Figure 4: The Argument as a Loop -->
+      <h3 class="subsection-headline" style="text-align: center; margin-top: 3.5rem;">
+        The argument as a loop <span style="font-size: 0.95rem; color: var(--accent-orange);">(yes, you're in it)</span>
+      </h3>
+      <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem;">
+        Each step of the fear protects you and costs you the want:
+      </p>
+
+      <figure class="diagram-figure" style="padding: 1.5rem 1.25rem;">
+        <div class="loop-flow-grid">
+          <div class="loop-node">
+            <div class="loop-node-step">01 // THE DESIRE</div>
+            <div>You want it badly and wanting exposes you</div>
+          </div>
+          <div class="loop-node">
+            <div class="loop-node-step">02 // THE FEED</div>
+            <div>The feed makes you feel behind</div>
+          </div>
+          <div class="loop-node">
+            <div class="loop-node-step">03 // THE AUDIENCE</div>
+            <div>You hear the judging audience, even alone</div>
+          </div>
+          <div class="loop-node">
+            <div class="loop-node-step">04 // SHRINKAGE</div>
+            <div>You shrink the want, or mock it first</div>
+          </div>
+          <div class="loop-node">
+            <div class="loop-node-step">05 // PSEUDO-SAFETY</div>
+            <div>Nobody can call it too much: you feel safe</div>
+          </div>
+          <div class="loop-node loop-node-highlight">
+            <div class="loop-node-step" style="color: var(--accent-blue);">06 // THE LOSS</div>
+            <div style="font-weight: 700; color: #fff;">You never name it so you never chase it</div>
+          </div>
+        </div>
+
+        <div class="loop-reconnect-bar">
+          <i class="fa-solid fa-arrows-rotate"></i> &nbsp; &ldquo;The mask becomes the face&rdquo; &mdash; loop feeds back into internalised censorship
+        </div>
+        
+        <figcaption class="diagram-caption">
+          Diagram &bull; The 6-Stage Self-Censorship Feedback Loop
+        </figcaption>
+      </figure>
+
+      <!-- Reflection Questions -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">05 //</span> Think it through (no hiding)
+      </h2>
+
+      <div class="questions-list">
+        <div class="question-card">
+          <div class="question-num">1</div>
+          <div class="question-text">
+            When did you last roast your own want before anyone else could? <em>Be specific.</em>
+          </div>
+        </div>
+        <div class="question-card">
+          <div class="question-num">2</div>
+          <div class="question-text">
+            Is shrinking a want ever smart? When is it genuine self-protection, and when is it cowardice with good PR?
+          </div>
+        </div>
+        <div class="question-card">
+          <div class="question-num">3</div>
+          <div class="question-text">
+            If nobody is really watching: Is that assessment fair or sloppy? Some people judge, so where does the fear overreach?
+          </div>
+        </div>
+        <div class="question-card">
+          <div class="question-num">4</div>
+          <div class="question-text">
+            Which comes first for you: the feed making you feel behind, or the fear of being judged? <em>Don't dodge.</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Experiment Callout -->
+      <div class="experiment-card">
+        <div class="experiment-badge">
+          <i class="fa-solid fa-flask"></i> Actionable Self-Test
+        </div>
+        <div class="experiment-title">The Mini Experiment</div>
+        <div class="experiment-body">
+          Write down one desire you currently call small. Rewrite it in the biggest, most honest words you can muster and notice what your stomach does. If you flinch, <strong>that's your data.</strong>
+        </div>
+      </div>
+
+      <!-- Related Theoretical Frameworks -->
+      <h3 class="subsection-headline">Related concepts in behavioral psychology</h3>
+      <div class="theories-cluster">
+        <div class="theory-pill">
+          <i class="fa-solid fa-lightbulb"></i>
+          <span>The Spotlight Effect (Gilovich et al.)</span>
+        </div>
+        <div class="theory-pill">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Social Comparison Theory (Festinger)</span>
+        </div>
+        <div class="theory-pill">
+          <i class="fa-solid fa-shield"></i>
+          <span>Self-Handicapping &amp; Ego Defense Mechanisms</span>
+        </div>
+      </div>
+
+      <!-- View-Only Security Notice Box -->
+      <div style="background: var(--card-inner); border: 1px dashed var(--border-color); border-radius: 10px; padding: 1.25rem 1.5rem; text-align: center; margin-top: 3.5rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted);">
+        <i class="fa-solid fa-lock" style="color: var(--accent-yellow); margin-right: 6px;"></i>
+        This intellectual essay is displayed in view-only mode. Content copying, automated scraping, printing, and file downloads are restricted to protect the author's original work.
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Floating Toast Notification on Copy/Right-click Attempt -->
+  <div id="securityToast" class="security-toast">
+    <i class="fa-solid fa-shield-halved" style="color: var(--accent-orange); font-size: 1.1rem;"></i>
+    <span id="securityToastMsg">Content is view-only. Copying and downloading are restricted.</span>
+  </div>
+
+  <!-- Interactive Cyber Creature Runner (Ground Patrol) -->
+  <div class="creature-track" id="creatureTrack">
+    <div class="creature-runner" id="creatureRunner">
+      <div class="creature-bubble" id="creatureBubble">⚡ BRAIN WAVE NOMINAL!</div>
+      <img src="creature.png" alt="Cyber Scout" class="creature-sprite" />
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 DHANANJAY A P &bull; Academic Portfolio &amp; Research Notes &bull; View-Only Mode</p>
+  </footer>
+
+  <script>
+    // =========================================================
+    // SECURITY & ANTI-COPY / ANTI-DOWNLOAD ENFORCEMENT
+    // =========================================================
+    let toastTimeout = null;
+    function showSecurityToast(message) {
+      const toast = document.getElementById('securityToast');
+      const toastMsg = document.getElementById('securityToastMsg');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message || "Content is view-only. Copying and downloading are restricted.";
+      toast.classList.add('show');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    function handleProtectedAction(e, reason) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      showSecurityToast(reason || "Protected document: copying, printing, and downloading are disabled.");
+      return false;
+    }
+
+    // 1. Prevent Right-Click Context Menu
+    document.addEventListener('contextmenu', e => {
+      handleProtectedAction(e, "Right-click is disabled to protect author's original work.");
+    });
+
+    // 2. Prevent Copy, Cut, and Paste events
+    document.addEventListener('copy', e => {
+      handleProtectedAction(e, "Text copying is disabled on this view-only essay.");
+    });
+    document.addEventListener('cut', e => {
+      handleProtectedAction(e, "Cut command is disabled on this view-only essay.");
+    });
+    document.addEventListener('paste', e => {
+      e.preventDefault();
+    });
+
+    // 3. Prevent Selection Start and Dragging
+    document.addEventListener('selectstart', e => {
+      e.preventDefault();
+      return false;
+    });
+    document.addEventListener('dragstart', e => {
+      e.preventDefault();
+      return false;
+    });
+
+    // 4. Intercept Keyboard Shortcuts (Ctrl+C, Ctrl+X, Ctrl+A, Ctrl+P, Ctrl+S, Ctrl+U, F12)
+    document.addEventListener('keydown', e => {
+      const isCtrlOrMeta = e.ctrlKey || e.metaKey;
+      
+      // Ctrl+C (Copy) or Ctrl+X (Cut)
+      if (isCtrlOrMeta && (e.key === 'c' || e.key === 'C' || e.key === 'x' || e.key === 'X')) {
+        handleProtectedAction(e, "Copying is restricted on this document.");
+      }
+      // Ctrl+A (Select All)
+      if (isCtrlOrMeta && (e.key === 'a' || e.key === 'A')) {
+        handleProtectedAction(e, "Selecting text is disabled.");
+      }
+      // Ctrl+P (Print to PDF / Print)
+      if (isCtrlOrMeta && (e.key === 'p' || e.key === 'P')) {
+        handleProtectedAction(e, "Printing and saving to PDF are disabled.");
+      }
+      // Ctrl+S (Save Webpage)
+      if (isCtrlOrMeta && (e.key === 's' || e.key === 'S')) {
+        handleProtectedAction(e, "Saving document is disabled.");
+      }
+      // Ctrl+U (View Page Source)
+      if (isCtrlOrMeta && (e.key === 'u' || e.key === 'U')) {
+        handleProtectedAction(e, "Source inspection is restricted.");
+      }
+    });
+
+    // =========================================================
+    // SPOTLIGHT & READING PROGRESS BAR
+    // =========================================================
+    window.addEventListener('mousemove', e => {
+      document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
+      document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
+    });
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const bar = document.getElementById('progressBar');
+      if (bar) bar.style.width = scrolled + '%';
+    });
+
+    // =========================================================
+    // THEME TOGGLE (DARK / LIGHT)
+    // =========================================================
+    function toggleTheme() {
+      const current = document.body.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', next);
+      localStorage.setItem('portfolio-theme', next);
+
+      const themeText = document.getElementById('themeText');
+      const themeIcon = document.querySelector('#themeBtn i');
+      if (next === 'light') {
+        if (themeText) themeText.textContent = 'Dark';
+        if (themeIcon) themeIcon.className = 'fa-solid fa-moon';
+      } else {
+        if (themeText) themeText.textContent = 'Light';
+        if (themeIcon) themeIcon.className = 'fa-solid fa-sun';
+      }
+    }
+
+    (function() {
+      const saved = localStorage.getItem('portfolio-theme') || 'dark';
+      document.body.setAttribute('data-theme', saved);
+      const themeText = document.getElementById('themeText');
+      const themeIcon = document.querySelector('#themeBtn i');
+      if (themeText && themeIcon) {
+        if (saved === 'light') {
+          themeText.textContent = 'Dark';
+          themeIcon.className = 'fa-solid fa-moon';
+        } else {
+          themeText.textContent = 'Light';
+          themeIcon.className = 'fa-solid fa-sun';
+        }
+      }
+    })();
+
+    // =========================================================
+    // CREATURE RUNNER SCOUT (PATROL)
+    // =========================================================
+    function triggerCreatureRun() {
+      const runner = document.getElementById('creatureRunner');
+      if (!runner) return;
+      runner.classList.add('active');
+      setTimeout(() => {
+        runner.classList.remove('active');
+        setTimeout(triggerCreatureRun, 10000);
+      }, 9200);
+    }
+    setTimeout(triggerCreatureRun, 2000);
+  </script>
+</body>
+</html>

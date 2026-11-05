@@ -2693,6 +2693,34 @@
         </div>
       </div>
 
+      <!-- Essay 1: Human Psychology & Behavioral Science (New!) -->
+      <article class="note-card" style="margin-bottom: 2rem; border-color: rgba(255, 106, 0, 0.35);">
+        <div class="note-meta">
+          <span><i class="fa-regular fa-calendar"></i> NOVEMBER 2026</span>
+          <span>&bull;</span>
+          <span style="color: var(--accent-yellow); font-weight: 700;"><i class="fa-solid fa-shield-halved"></i> VIEW-ONLY PROTECTED</span>
+          <span>&bull;</span>
+          <span style="color: var(--accent-orange); font-weight: 700;">HUMAN PSYCHOLOGY &amp; BEHAVIORAL SCIENCE</span>
+        </div>
+        <h3 class="note-title">
+          <a href="fear-of-being-too-much.html">
+            The Fear of Being Too Much: Gen Z, Ambition, Comparison and Self-Censorship
+          </a>
+        </h3>
+        <p class="note-abstract">
+          An essay exploring the psychology of pre-emptive shrinkage, embarrassment insurance, and how the endless scroll of social feeds turns natural ambition into the fear of being seen wanting too much. Features behavioral models, the 6-stage self-censorship loop, and interactive self-reflection experiments.
+        </p>
+        <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+          <a href="fear-of-being-too-much.html" class="btn btn-primary" style="padding: 0.45rem 1.15rem;">
+            <i class="fa-solid fa-book-open"></i> Read Full Essay (View-Only)
+          </a>
+          <button class="btn btn-outline" style="padding: 0.45rem 1rem;" onclick="openDriveModal('fear-of-being-too-much.html', 'The Fear of Being Too Much &mdash; DHANANJAY A P')">
+            <i class="fa-solid fa-eye" style="color: var(--accent-yellow);"></i> Quick In-Browser View
+          </button>
+        </div>
+      </article>
+
+      <!-- Essay 2: ESP32 Hardware Security -->
       <article class="note-card">
         <div class="note-meta">
           <span><i class="fa-regular fa-calendar"></i> OCTOBER 2026</span>
@@ -2756,6 +2784,10 @@
         <div class="cmd-item" onclick="jumpTo('#notes')">
           <div class="cmd-item-title"><i class="fa-solid fa-book-open"></i> Research Blog & Publications</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">#notes</span>
+        </div>
+        <div class="cmd-item" onclick="window.location.href='fear-of-being-too-much.html'">
+          <div class="cmd-item-title"><i class="fa-solid fa-brain" style="color: var(--accent-orange);"></i> Essay: The Fear of Being Too Much</div>
+          <span style="font-family: var(--font-mono); font-size: 0.72rem;">View-Only</span>
         </div>
         <div class="cmd-item" onclick="copyContact(); closeCmdPalette();">
           <div class="cmd-item-title"><i class="fa-regular fa-copy"></i> Copy Email Address</div>
@@ -3285,6 +3317,7 @@
             <div>&bull; <span class="console-cmd-tag">about</span> - Identity summary & research goals</div>
             <div>&bull; <span class="console-cmd-tag">skills</span> - Inspect verified toolstack & competencies</div>
             <div>&bull; <span class="console-cmd-tag">projects</span> - Active hardware & software implementations</div>
+            <div>&bull; <span class="console-cmd-tag">notes</span> - Research publications & psychology essays</div>
             <div>&bull; <span class="console-cmd-tag">education</span> - Institutional credentials & milestones</div>
             <div>&bull; <span class="console-cmd-tag">telemetry</span> - Query live ESP32 & ECE carrier status</div>
             <div>&bull; <span class="console-cmd-tag">creature</span> - Deploy cyber squirrel scout across ground</div>
@@ -3314,6 +3347,16 @@
             <div>1. <span class="console-highlight">ESP32 Firmware Security</span>: Hardware encryption & side-channel defense.</div>
             <div>2. <span class="console-highlight">Agentic Software Development</span>: Tool-augmented autonomous execution loops.</div>
             <div>3. <span class="console-highlight">Java & SQL Backend</span>: Transaction-safe relational application infrastructure.</div>
+          `;
+          break;
+        case 'notes':
+        case 'blog':
+        case 'psychology':
+        case 'essay':
+          rLine.innerHTML = `
+            <div style="color: var(--accent-orange); font-weight: 700; margin-bottom: 4px;">[RESEARCH NOTES &amp; ESSAYS]</div>
+            <div>&bull; <a href="fear-of-being-too-much.html" style="color: var(--accent-yellow); font-weight: bold;">The Fear of Being Too Much</a> (Gen Z, ambition &amp; self-censorship) <span style="color:var(--text-subtle); font-size:0.75rem;">[View-Only]</span></div>
+            <div>&bull; <a href="blog-post.html" style="color: var(--text-muted);">Securing the Connected Edge (ESP32)</a> <span style="color:var(--text-subtle); font-size:0.75rem;">[Publishing Soon]</span></div>
           `;
           break;
         case 'education':
@@ -3415,6 +3458,11 @@
       
       if (fileId.endsWith('.pdf')) {
         titleEl.innerHTML = '<i class="fa-solid fa-file-pdf" style="color: var(--accent-red); margin-right: 6px;"></i> ' + title;
+        frame.style.display = 'block';
+        if (csBox) csBox.style.display = 'none';
+        frame.src = fileId;
+      } else if (fileId.endsWith('.html')) {
+        titleEl.innerHTML = '<i class="fa-solid fa-brain" style="color: var(--accent-orange); margin-right: 6px;"></i> ' + title + ' <span style="font-size:0.75rem; color:var(--accent-yellow); margin-left:8px;">[VIEW-ONLY SECURED]</span>';
         frame.style.display = 'block';
         if (csBox) csBox.style.display = 'none';
         frame.src = fileId;
