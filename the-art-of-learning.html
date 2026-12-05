@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Art of Learning &mdash; DHANANJAY A P</title>
+  <link rel="icon" type="image/png" href="profile.png">
+
+  <!-- Modern Clean Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-color: #090a0f;
+      --card-bg: #111218;
+      --card-inner: #161822;
+      --text-main: #f4f4f7;
+      --text-muted: #9496a1;
+      --text-subtle: #626470;
+      --border-color: #212330;
+      --border-focus: #ff5500;
+      --accent-color: #ff2a00;
+      --accent-hover: #d92000;
+      --accent-orange: #ff6a00;
+      --accent-yellow: #ffb703;
+      --accent-blue: #0091ff;
+      --accent-green: #10b981;
+      --tag-bg: #161822;
+      --tag-border: #212330;
+      --badge-bg: rgba(255, 106, 0, 0.12);
+      --badge-text: #ff6a00;
+      --nav-bg: rgba(9, 10, 15, 0.92);
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-color: #fafafc;
+      --card-bg: #ffffff;
+      --card-inner: #f4f4f7;
+      --text-main: #0c0d12;
+      --text-muted: #555765;
+      --text-subtle: #8b8d99;
+      --border-color: #e5e6ee;
+      --border-focus: #ff5500;
+      --tag-bg: #f4f4f7;
+      --tag-border: #e5e6ee;
+      --badge-bg: #fff0ea;
+      --badge-text: #e62810;
+      --nav-bg: rgba(250, 250, 252, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* =========================================================
+       STRICT VIEW-ONLY & COPY-PREVENTION MEASURES
+       ========================================================= */
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.85;
+      transition: background-color 0.25s, color 0.25s;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+
+      /* Disable text selection across entire document */
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+    }
+
+    /* Prevent dragging images and elements */
+    img, svg, a, div, p, span, h1, h2, h3, h4, td, th, li {
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+
+    /* Reading Progress Bar */
+    #progressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, #ff2a00, #ff6a00, #ffb703);
+      width: 0%;
+      z-index: 99999;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Ambient Spotlight Torch */
+    .spotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mouse-x, 50vw) var(--mouse-y, 30vh), rgba(255, 106, 0, 0.045) 0%, transparent 60%);
+      z-index: 1;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+      padding: 0.85rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      color: var(--accent-orange);
+      border-color: var(--accent-orange);
+      background: var(--tag-bg);
+    }
+
+    .security-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+      background: rgba(255, 183, 3, 0.1);
+      border: 1px solid rgba(255, 183, 3, 0.35);
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .status-dot-blink {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-yellow);
+      box-shadow: 0 0 8px var(--accent-yellow);
+      animation: blinkDot 1.8s infinite ease-in-out;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .theme-toggle {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-orange);
+    }
+
+    /* Article Container */
+    .article-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 6rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header */
+    .article-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .article-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: var(--badge-bg);
+      color: var(--accent-orange);
+      border: 1px solid rgba(255, 106, 0, 0.25);
+      margin-bottom: 1.25rem;
+    }
+
+    .article-title {
+      font-size: clamp(2rem, 5.5vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+    }
+
+    .article-subtitle {
+      font-size: clamp(1.05rem, 2.5vw, 1.32rem);
+      font-weight: 500;
+      color: var(--accent-yellow);
+      margin-bottom: 1.75rem;
+      line-height: 1.5;
+    }
+
+    .article-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-separator {
+      color: var(--border-color);
+    }
+
+    /* Essay Typography */
+    .essay-body {
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: var(--text-main);
+    }
+
+    .essay-body p {
+      margin-bottom: 1.45rem;
+    }
+
+    .section-headline {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 3.5rem 0 1.25rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-headline-num {
+      font-family: var(--font-mono);
+      color: var(--accent-orange);
+      font-size: 1.25rem;
+    }
+
+    .subsection-headline {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2rem 0 0.85rem;
+      color: var(--text-main);
+    }
+
+    /* Pipeline Flow Diagrams */
+    .diagram-figure {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.85rem 1.45rem 1.35rem;
+      margin: 2.25rem 0;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+      position: relative;
+    }
+
+    .diagram-caption {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      margin-top: 1.35rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border-color);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .flow-node {
+      background: rgba(0, 145, 255, 0.08);
+      border: 1.5px solid rgba(0, 145, 255, 0.45);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      min-width: 155px;
+      flex: 1;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0, 145, 255, 0.08);
+    }
+
+    .flow-node.highlight {
+      background: rgba(255, 183, 3, 0.1);
+      border-color: var(--accent-yellow);
+      box-shadow: 0 4px 18px rgba(255, 183, 3, 0.14);
+    }
+
+    .flow-node-title {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .flow-node.highlight .flow-node-title {
+      color: var(--accent-yellow);
+    }
+
+    .flow-node-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .flow-arrow {
+      color: var(--accent-orange);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    /* Central Idea Banner */
+    .central-idea-box {
+      background: linear-gradient(135deg, rgba(0, 145, 255, 0.09), rgba(255, 106, 0, 0.07));
+      border: 1.5px solid rgba(0, 145, 255, 0.45);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      text-align: center;
+      margin: 2rem 0 1.25rem;
+    }
+
+    .central-idea-label {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .central-idea-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .intro-subnote {
+      text-align: center;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      font-style: italic;
+    }
+
+    /* Key Point Callout */
+    .keypoint-callout {
+      background: var(--card-inner);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-yellow);
+      border-radius: 0 10px 10px 0;
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .keypoint-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-yellow);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Responsive Data Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin: 1.5rem 0 2.25rem;
+      background: var(--card-bg);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+      min-width: 540px;
+    }
+
+    .data-table th {
+      background: rgba(0, 145, 255, 0.14);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1.5px solid rgba(0, 145, 255, 0.35);
+    }
+
+    .data-table td {
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-muted);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    [data-theme="light"] .data-table tr:nth-child(even) td {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table td:first-child {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tech-pill-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      background: rgba(255, 106, 0, 0.1);
+      border: 1px solid rgba(255, 106, 0, 0.25);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    /* Technique Cards Grid (1 to 10) */
+    .techniques-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      margin: 1.75rem 0 2.75rem;
+    }
+
+    .technique-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem 1.65rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .technique-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent-orange), var(--accent-blue));
+    }
+
+    .technique-card:hover {
+      border-color: rgba(255, 106, 0, 0.45);
+    }
+
+    .technique-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .technique-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .technique-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #ff2a00, #ff6a00);
+      padding: 2px 9px;
+      border-radius: 5px;
+    }
+
+    .technique-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: rgba(0, 145, 255, 0.1);
+      border: 1px solid rgba(0, 145, 255, 0.3);
+      padding: 3px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .technique-lead {
+      font-size: 0.99rem;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+      font-weight: 500;
+    }
+
+    .technique-bullets {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .technique-bullets li {
+      position: relative;
+      padding-left: 1.35rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .technique-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent-orange);
+      font-weight: 800;
+    }
+
+    .technique-note {
+      background: var(--card-inner);
+      border-left: 3px solid var(--accent-blue);
+      padding: 0.7rem 1rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .technique-note strong {
+      color: var(--accent-yellow);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Daily Habits Grid */
+    .habits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0 2.75rem;
+    }
+
+    @media (max-width: 680px) {
+      .habits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .habit-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      gap: 0.95rem;
+      align-items: flex-start;
+    }
+
+    .habit-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--card-inner);
+      border: 1px solid var(--border-color);
+      color: var(--accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .habit-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .habit-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Ultimate Principle Ladder */
+    .principle-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .principle-row {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .principle-term {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent-orange);
+      min-width: 190px;
+    }
+
+    .principle-def {
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    /* Final Mastery Pipeline Banner */
+    .mastery-pipeline-box {
+      background: linear-gradient(135deg, rgba(255, 42, 0, 0.08), rgba(0, 145, 255, 0.1));
+      border: 1.5px solid var(--accent-orange);
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      margin: 2.25rem 0;
+      box-shadow: 0 10px 30px rgba(255, 106, 0, 0.12);
+    }
+
+    .mastery-pipeline-text {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .mastery-pipeline-text i {
+      color: var(--accent-orange);
+      font-size: 0.95rem;
+    }
+
+    /* Starting Point Callout */
+    .starting-point-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-left: 4px solid var(--accent-green);
+      border-radius: 0 12px 12px 0;
+      padding: 1.5rem 1.75rem;
+      margin: 2rem 0;
+    }
+
+    /* Floating Protection Warning Toast */
+    .security-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: #0d0f18;
+      border: 1.5px solid var(--accent-orange);
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 106, 0, 0.35);
+      z-index: 100000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .security-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-family: var(--font-mono);
+    }
+
+    /* Creature Runner Track */
+    .creature-track {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100vw;
+      height: 140px;
+      pointer-events: none;
+      z-index: 99990;
+      overflow: visible;
+    }
+
+    .creature-runner {
+      position: absolute;
+      bottom: 12px;
+      left: -140px;
+      width: 78px;
+      height: 60px;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      display: none;
+      z-index: 99991;
+    }
+
+    .creature-runner.active {
+      display: block;
+      animation: runAcross 9s linear forwards;
+    }
+
+    .creature-sprite {
+      width: 100%;
+      height: auto;
+      transform: scaleX(-1);
+      filter: drop-shadow(0 4px 10px rgba(255, 106, 0, 0.45));
+    }
+
+    @keyframes runAcross {
+      0% { left: -140px; }
+      100% { left: calc(100vw + 140px); }
+    }
+
+    .creature-bubble {
+      position: absolute;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0d0e14;
+      border: 1.5px solid var(--accent-orange);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s;
+    }
+
+    .creature-bubble.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Mobile Optimizations */
+    @media (max-width: 640px) {
+      nav {
+        padding: 0.75rem 1rem;
+      }
+
+      .security-status-badge {
+        display: none;
+      }
+
+      .article-wrap {
+        padding: 2rem 1rem 4.5rem;
+      }
+
+      .flow-row {
+        flex-direction: column;
+      }
+
+      .flow-node {
+        width: 100%;
+      }
+
+      .flow-arrow {
+        transform: rotate(90deg);
+      }
+
+      .technique-card {
+        padding: 1.25rem 1.15rem;
+      }
+
+      .section-headline {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* =========================================================
+       PRINT STYLESHEET (PREVENTS PRINTING / SAVE AS PDF)
+       ========================================================= */
+    @media print {
+      body * {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      body::before {
+        content: "PROTECTED RESEARCH GUIDE: Copyright (c) 2026 DHANANJAY A P. All rights reserved. Printing, reproducing, and downloading this document are strictly prohibited.";
+        display: block !important;
+        font-family: sans-serif;
+        font-size: 16pt;
+        font-weight: bold;
+        text-align: center;
+        margin: 8rem 2rem;
+        color: #222;
+        line-height: 1.6;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="handleProtectedAction(event, 'Right-click and inspecting are disabled on this document.')">
+
+  <!-- Ambient Spotlight Torch -->
+  <div class="spotlight"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="progressBar"></div>
+
+  <!-- Sticky Navbar -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="back-btn">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Return to Portfolio</span>
+        </a>
+        <div class="security-status-badge">
+          <span class="status-dot-blink"></span>
+          <span>VIEW-ONLY MODE &bull; REPRODUCTION RESTRICTED</span>
+        </div>
+      </div>
+      <div>
+        <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon"></i>
+          <span id="themeText">Light</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Article Viewport -->
+  <main class="article-wrap">
+
+    <!-- Header Section -->
+    <header class="article-header">
+      <div class="article-eyebrow">
+        <i class="fa-solid fa-brain"></i> Cognitive Science &amp; Learning Engineering
+      </div>
+      <h1 class="article-title">The Art of Learning</h1>
+      <p class="article-subtitle">A practical guide to memory enhancement and understanding knowledge more easily</p>
+
+      <div class="article-meta-bar">
+        <span class="meta-item"><i class="fa-solid fa-user-pen"></i> DHANANJAY A P</span>
+        <span class="meta-separator">&bull;</span>
+        <span class="meta-item"><i class="fa-regular fa-calendar"></i> DECEMBER 2026</span>
+        <span class="meta-separator">&bull;</span>
+        <span class="meta-item"><i class="fa-solid fa-hourglass-half"></i> 8 MIN READ</span>
+        <span class="meta-separator">&bull;</span>
+        <span class="meta-item" style="color: var(--accent-yellow);"><i class="fa-solid fa-shield-halved"></i> VIEW-ONLY REFERENCE GUIDE</span>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <article class="essay-body">
+
+      <!-- Core Memory Architecture Pipeline -->
+      <figure class="diagram-figure" style="margin-top: 0;">
+        <div class="flow-row">
+          <div class="flow-node">
+            <div class="flow-node-title">ENCODING</div>
+            <div class="flow-node-sub">Take in information</div>
+          </div>
+          <i class="fa-solid fa-arrow-right flow-arrow"></i>
+          <div class="flow-node">
+            <div class="flow-node-title">STORAGE</div>
+            <div class="flow-node-sub">Strengthen it</div>
+          </div>
+          <i class="fa-solid fa-arrow-right flow-arrow"></i>
+          <div class="flow-node">
+            <div class="flow-node-title">RETRIEVAL</div>
+            <div class="flow-node-sub">Bring it back</div>
+          </div>
+        </div>
+        <figcaption class="diagram-caption">
+          Cognitive Pipeline &bull; Encoding &rarr; Storage &rarr; Retrieval
+        </figcaption>
+      </figure>
+
+      <div class="central-idea-box">
+        <div class="central-idea-label">Central Idea</div>
+        <div class="central-idea-text">
+          Don&rsquo;t just train your memory to store information. Train your mind to understand connections.
+        </div>
+      </div>
+
+      <p class="intro-subnote">
+        A simple, student-friendly reference for studying, revising and applying what you learn.
+      </p>
+
+      <!-- Section 1 -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">01 //</span> Understanding How Memory Works
+      </h2>
+
+      <p>
+        Memory is not simply a recording of everything we see or hear. The brain processes information, connects it with what we already know, and makes some information easier to access later.
+      </p>
+
+      <h3 class="subsection-headline">Three basic stages of memory</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>What Happens</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Encoding</td>
+              <td>Incoming information is converted into a form the brain can process.</td>
+              <td>Understanding a new physics concept.</td>
+            </tr>
+            <tr>
+              <td>Storage</td>
+              <td>Information is retained and its connections may be strengthened.</td>
+              <td>Revisiting the concept over several days.</td>
+            </tr>
+            <tr>
+              <td>Retrieval</td>
+              <td>Previously learned information is brought back when needed.</td>
+              <td>Explaining the concept without looking at notes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- The Learning Cycle Diagram -->
+      <h3 class="subsection-headline">The learning cycle</h3>
+      <figure class="diagram-figure">
+        <div class="flow-row">
+          <div class="flow-node">
+            <div class="flow-node-title">NEW INFO</div>
+            <div class="flow-node-sub">Notice the idea</div>
+          </div>
+          <i class="fa-solid fa-arrow-right flow-arrow"></i>
+          <div class="flow-node">
+            <div class="flow-node-title">UNDERSTAND</div>
+            <div class="flow-node-sub">Explain it simply</div>
+          </div>
+          <i class="fa-solid fa-arrow-right flow-arrow"></i>
+          <div class="flow-node highlight">
+            <div class="flow-node-title">RETRIEVE</div>
+            <div class="flow-node-sub">Recall without notes</div>
+          </div>
+          <i class="fa-solid fa-arrow-right flow-arrow"></i>
+          <div class="flow-node">
+            <div class="flow-node-title">APPLY</div>
+            <div class="flow-node-sub">Use it in a context</div>
+          </div>
+        </div>
+        <figcaption class="diagram-caption">
+          Repeat over time: learning becomes easier to retrieve.
+        </figcaption>
+      </figure>
+
+      <div class="keypoint-callout">
+        <div class="keypoint-label">Key Point</div>
+        <div style="font-size: 1.02rem; color: var(--text-main);">
+          Understanding helps you encode information; practice helps you retrieve it; revisiting it over time supports retention.
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">02 //</span> Important Memory and Learning Techniques
+      </h2>
+
+      <div class="techniques-stack">
+
+        <!-- Technique 1 -->
+        <div class="technique-card">
+          <div class="technique-header">
+            <div class="technique-title"><span class="technique-num">01</span> Pomodoro Technique</div>
+            <span class="technique-subtitle">Manage Concentration</span>
+          </div>
+          <p class="technique-lead">Divide study time into focused intervals followed by short breaks.</p>
+          <ul class="technique-bullets">
+            <li>Study for 25 minutes, then take a 5-minute break.</li>
+            <li>Repeat the cycle four times, then take a longer break of about 15&ndash;30 minutes.</li>
+            <li>Adjust the interval if another rhythm works better for you.</li>
+          </ul>
+          <div class="technique-note">
+            <strong>Why it helps:</strong> It makes study sessions manageable and can reduce the feeling of mental fatigue. Pomodoro manages time; it does not directly guarantee better memory.
+          </div>
+        </div>
+
+        <!-- Technique 2 -->
+        <div class="technique-card">
+          <div class="technique-header">
+            <div class="technique-title"><span class="technique-num">02</span> Feynman Technique</div>
+            <span class="technique-subtitle">Learn by Teaching</span>
+          </div>
+          <p class="technique-lead">Try to explain a topic in simple language, as if you were teaching someone new to it.</p>
+          <ul class="technique-bullets">
+            <li>Choose one topic and study it.</li>
+            <li>Explain it aloud or in writing using your own words.</li>
+            <li>Notice where your explanation becomes vague; revisit those parts.</li>
+            <li>Simplify the explanation and try again.</li>
+          </ul>
+          <div class="technique-note">
+            <strong>Example:</strong> Explain agricultural IoT as sensors checking soil moisture and helping farmers decide when irrigation is needed.
+          </div>
+        </div>
+
+        <!-- Technique 3 -->
+        <div class="technique-card">
+          <div class="technique-header">
+            <div class="technique-title"><span class="technique-num">03</span> Spaced Repetition</div>
+            <span class="technique-subtitle">Revisit Information Over Time</span>
+          </div>
+          <p class="technique-lead">Review information at increasing intervals rather than cramming it all into one session.</p>
+          <ul class="technique-bullets">
+            <li>A sample schedule: Day 1, Day 2, Day 4, Day 7, Day 14 and Day 30.</li>
+            <li>Try to recall the material before checking your notes.</li>
+            <li>If you cannot remember a topic, review it sooner.</li>
+          </ul>
+          <div class="technique-note">
+            <strong>Why it helps:</strong> Repeated retrieval over time supports long-term retention. The schedule is flexible, not a strict rule.
+          </div>
+        </div>
+
+        <!-- Technique 4 -->
+        <div class="technique-card">
+          <div class="technique-header">
+            <div class="technique-title"><span class="technique-num">04</span> Active Recall</div>
+            <span class="technique-subtitle">Retrieve Instead of Reread</span>
+          </div>
+          <p class="technique-lead">Close your textbook and try to bring the information to mind without looking.</p>
+          <ul class="technique-bullets">
+            <li>Read a short section.</li>
+            <li>Close the book and ask yourself questions about it.</li>
+            <li>Write or explain what you remember.</li>
+            <li>Check the source, correct mistakes and try again later.</li>
+          </ul>
+          <div class="technique-note">
+            <strong>Example:</strong> After reading about semiconductors, explain what one is and describe its key properties without looking.
+          </div>
+        </div>
+
+        <!-- Technique 5 -->
+        <div class="technique-card">
+          <div class="technique-header">
+            <div class="technique-title"><span class="technique-num">05</span> Memory Palace</div>
+            <span class="technique-subtitle">Use Familiar Locations</span>
+          </div>
+          <p class="technique-lead">Connect information with places in a familiar environment, then mentally revisit those locations to recall it.</p>
+          <ul class="technique-bullets">
+            <li>Imagine a familiar place, such as your home.</li>
+            <li>Assign a different idea to each room or location.</li>
+            <li>Create a clear mental association between the place and the idea.</li>
+            <li>Mentally walk through the locations to retrieve the information.</li>
+          </ul>
+          <div class="technique-note">
+            <strong>Example:</strong> Front door = encoding; living room = storage; bedroom = retrieval.
+          </div>
+        </div>
+
+        <!-- Technique 6 -->
+        <div class="technique-card">
+          <div class="technique-header">
+            <div class="technique-title"><span class="technique-num">06</span> Dual Coding</div>
+            <span class="technique-subtitle">Combine Words and Visuals</span>
+          </div>
+          <p class="technique-lead">Represent an idea using both verbal explanations and meaningful visuals.</p>
+          <ul class="technique-bullets">
+            <li>Write a short explanation.</li>
+            <li>Draw a diagram, flowchart or labelled illustration.</li>
+            <li>Connect each visual element to the explanation.</li>
+          </ul>
+          <div class="technique-note">
+            <strong>Example:</strong> Learn the water cycle by writing about evaporation, condensation and precipitation while drawing the stages.
+          </div>
+        </div>
+
+        <!-- Technique 7 -->
+        <div class="technique-card">
+          <div class="technique-header">
+            <div class="technique-title"><span class="technique-num">07</span> Interleaving</div>
+            <span class="technique-subtitle">Mix Related Problem Types</span>
+          </div>
+          <p class="technique-lead">Alternate between different but related topics or kinds of problems instead of practising only one type for a long time.</p>
+          <ul class="technique-bullets">
+            <li>Practise one type of maths problem.</li>
+            <li>Switch to a related physics or chemistry question.</li>
+            <li>Return to the first type and decide which method is appropriate.</li>
+          </ul>
+          <div class="technique-note">
+            <strong>Why it helps:</strong> It can improve your ability to distinguish concepts and choose suitable methods. It is most useful once you have basic familiarity with the topics.
+          </div>
+        </div>
+
+        <!-- Technique 8 -->
+        <div class="technique-card">
+          <div class="technique-header">
+            <div class="technique-title"><span class="technique-num">08</span> Chunking</div>
+            <span class="technique-subtitle">Group Information Into Meaningful Units</span>
+          </div>
+          <p class="technique-lead">Break a long sequence into smaller, meaningful groups.</p>
+          <ul class="technique-bullets">
+            <li>Look for patterns or natural categories.</li>
+            <li>Group related facts, steps or symbols together.</li>
+            <li>Practise recalling the groups rather than isolated pieces.</li>
+          </ul>
+          <div class="technique-note">
+            <strong>Example:</strong> The sequence 19472026 can be easier to organise as 1947 | 2026. Chunking is also useful for formulas and multi-step processes.
+          </div>
+        </div>
+
+        <!-- Technique 9 -->
+        <div class="technique-card">
+          <div class="technique-header">
+            <div class="technique-title"><span class="technique-num">09</span> Elaborative Interrogation</div>
+            <span class="technique-subtitle">Ask Why and How</span>
+          </div>
+          <p class="technique-lead">Connect new information to causes, explanations and knowledge you already have.</p>
+          <ul class="technique-bullets">
+            <li>Ask: Why does this happen?</li>
+            <li>Ask: How does it work?</li>
+            <li>Ask: What causes it, and where can I observe it?</li>
+            <li>Link the answer to a concept you already understand.</li>
+          </ul>
+          <div class="technique-note">
+            <strong>Example:</strong> Instead of memorising that metals conduct electricity, explore how mobile electrons help carry electric current.
+          </div>
+        </div>
+
+        <!-- Technique 10 -->
+        <div class="technique-card">
+          <div class="technique-header">
+            <div class="technique-title"><span class="technique-num">10</span> Mnemonics</div>
+            <span class="technique-subtitle">Create Memory Aids</span>
+          </div>
+          <p class="technique-lead">Use short patterns, words, sentences, rhymes or images to make facts easier to remember.</p>
+          <ul class="technique-bullets">
+            <li>Acronyms: use initial letters to form a word.</li>
+            <li>Acrostics: make a sentence from initial letters.</li>
+            <li>Rhymes: use rhythm or sound.</li>
+            <li>Visual associations: connect an idea with a memorable image.</li>
+          </ul>
+          <div class="technique-note">
+            <strong>Example:</strong> VIBGYOR is a familiar acronym for the colours of the rainbow.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Section 3 -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">03 //</span> Quick Comparison
+      </h2>
+      <p>Each technique serves a different purpose. Choose the method based on what you are trying to improve.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Technique</th>
+              <th>Main Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Pomodoro</td><td>Concentration and time management</td></tr>
+            <tr><td>Feynman</td><td>Understanding and explanation</td></tr>
+            <tr><td>Spaced Repetition</td><td>Long-term retention</td></tr>
+            <tr><td>Active Recall</td><td>Retrieval practice</td></tr>
+            <tr><td>Memory Palace</td><td>Remembering ordered or grouped information</td></tr>
+            <tr><td>Dual Coding</td><td>Visual and verbal understanding</td></tr>
+            <tr><td>Interleaving</td><td>Flexible application and choosing methods</td></tr>
+            <tr><td>Chunking</td><td>Organising information</td></tr>
+            <tr><td>Elaborative Interrogation</td><td>Deeper explanation and connections</td></tr>
+            <tr><td>Mnemonics</td><td>Remembering facts and sequences</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 4 -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">04 //</span> Combine the Techniques into One Learning System
+      </h2>
+      <p>You do not need to use every technique in every study session. A simple sequence can combine the most useful methods:</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Phase &amp; Action</th>
+              <th>Recommended Techniques</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. EXPLORE &mdash; Read the topic and identify its main ideas.</td>
+              <td><span class="tech-pill-tag">Dual Coding + Elaborative Interrogation</span></td>
+            </tr>
+            <tr>
+              <td>2. UNDERSTAND &mdash; Explain the concept in your own simple words.</td>
+              <td><span class="tech-pill-tag">Feynman Technique</span></td>
+            </tr>
+            <tr>
+              <td>3. ORGANISE &mdash; Group ideas and create useful associations.</td>
+              <td><span class="tech-pill-tag">Chunking + Memory Palace + Mnemonics</span></td>
+            </tr>
+            <tr>
+              <td>4. PRACTISE &mdash; Close your notes and retrieve what you learned.</td>
+              <td><span class="tech-pill-tag">Active Recall</span></td>
+            </tr>
+            <tr>
+              <td>5. REINFORCE &mdash; Revisit the topic after a gap.</td>
+              <td><span class="tech-pill-tag">Spaced Repetition</span></td>
+            </tr>
+            <tr>
+              <td>6. APPLY &mdash; Solve different questions and connect ideas.</td>
+              <td><span class="tech-pill-tag">Interleaving</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="subsection-headline">Learning workflow at a glance</h3>
+      <figure class="diagram-figure">
+        <div class="flow-row">
+          <div class="flow-node">
+            <div class="flow-node-title">EXPLORE</div>
+            <div class="flow-node-sub">Find the main idea</div>
+          </div>
+          <i class="fa-solid fa-arrow-right flow-arrow"></i>
+          <div class="flow-node">
+            <div class="flow-node-title">EXPLAIN</div>
+            <div class="flow-node-sub">Make it simple</div>
+          </div>
+          <i class="fa-solid fa-arrow-right flow-arrow"></i>
+          <div class="flow-node highlight">
+            <div class="flow-node-title">RECALL</div>
+            <div class="flow-node-sub">Test yourself</div>
+          </div>
+          <i class="fa-solid fa-arrow-right flow-arrow"></i>
+          <div class="flow-node">
+            <div class="flow-node-title">REVISIT</div>
+            <div class="flow-node-sub">Return later</div>
+          </div>
+        </div>
+        <figcaption class="diagram-caption">
+          Streamlined 4-Stage Study Loop
+        </figcaption>
+      </figure>
+
+      <!-- Section 5 -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">05 //</span> A Practical 60-Minute Study Session
+      </h2>
+      <p>Example routine for a KTU engineering topic. Adjust the timings to suit the difficulty of the material and your attention span.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Activity</th>
+              <th>Technique</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>00&ndash;10 min</td>
+              <td>Read, explore and identify the important concepts.</td>
+              <td><span class="tech-pill-tag">Dual Coding</span></td>
+            </tr>
+            <tr>
+              <td>10&ndash;25 min</td>
+              <td>Understand the topic and explain it simply.</td>
+              <td><span class="tech-pill-tag">Feynman</span></td>
+            </tr>
+            <tr>
+              <td>25&ndash;30 min</td>
+              <td>Take a short break.</td>
+              <td><span class="tech-pill-tag" style="color: var(--accent-green); border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.1);">Rest</span></td>
+            </tr>
+            <tr>
+              <td>30&ndash;45 min</td>
+              <td>Close your notes and write what you remember.</td>
+              <td><span class="tech-pill-tag">Active Recall</span></td>
+            </tr>
+            <tr>
+              <td>45&ndash;55 min</td>
+              <td>Solve questions and connect related ideas.</td>
+              <td><span class="tech-pill-tag">Interleaving</span></td>
+            </tr>
+            <tr>
+              <td>55&ndash;60 min</td>
+              <td>Identify gaps and schedule the next review.</td>
+              <td><span class="tech-pill-tag">Spaced Repetition</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 6 -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">06 //</span> Daily Habits That Support Learning
+      </h2>
+      <p>Study methods are only one part of learning. Everyday habits also influence attention, energy and memory.</p>
+
+      <div class="habits-grid">
+        <div class="habit-card">
+          <div class="habit-icon"><i class="fa-solid fa-moon"></i></div>
+          <div>
+            <div class="habit-title">Sleep</div>
+            <div class="habit-desc">Adequate, regular sleep supports memory consolidation.</div>
+          </div>
+        </div>
+        <div class="habit-card">
+          <div class="habit-icon"><i class="fa-solid fa-person-running"></i></div>
+          <div>
+            <div class="habit-title">Physical activity</div>
+            <div class="habit-desc">Regular movement supports general and brain health.</div>
+          </div>
+        </div>
+        <div class="habit-card">
+          <div class="habit-icon"><i class="fa-solid fa-apple-whole"></i></div>
+          <div>
+            <div class="habit-title">Nutrition</div>
+            <div class="habit-desc">A balanced diet provides energy and nutrients the brain needs.</div>
+          </div>
+        </div>
+        <div class="habit-card">
+          <div class="habit-icon"><i class="fa-solid fa-droplet"></i></div>
+          <div>
+            <div class="habit-title">Hydration</div>
+            <div class="habit-desc">Drink water regularly to support normal cognitive functioning.</div>
+          </div>
+        </div>
+        <div class="habit-card">
+          <div class="habit-icon"><i class="fa-solid fa-spa"></i></div>
+          <div>
+            <div class="habit-title">Stress management</div>
+            <div class="habit-desc">Breaks and calming routines can make concentration easier.</div>
+          </div>
+        </div>
+        <div class="habit-card">
+          <div class="habit-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <div>
+            <div class="habit-title">Consistency</div>
+            <div class="habit-desc">Regular study and review are more useful than relying only on last-minute cramming.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 7 -->
+      <h2 class="section-headline">
+        <span class="section-headline-num">07 //</span> The Ultimate Principle of Learning
+      </h2>
+
+      <div class="principle-stack">
+        <div class="principle-row">
+          <div class="principle-term">Collecting information</div>
+          <div class="principle-def">means knowing what something says.</div>
+        </div>
+        <div class="principle-row">
+          <div class="principle-term">Understanding</div>
+          <div class="principle-def">means knowing why it happens.</div>
+        </div>
+        <div class="principle-row">
+          <div class="principle-term">Retaining</div>
+          <div class="principle-def">means being able to remember it later.</div>
+        </div>
+        <div class="principle-row">
+          <div class="principle-term">Applying</div>
+          <div class="principle-def">means using it in a new situation.</div>
+        </div>
+        <div class="principle-row" style="border-color: rgba(255, 106, 0, 0.45); background: rgba(255, 106, 0, 0.05);">
+          <div class="principle-term" style="color: var(--accent-yellow);">Mastery</div>
+          <div class="principle-def" style="font-weight: 600;">means explaining, questioning and building upon it.</div>
+        </div>
+      </div>
+
+      <!-- Final Pipeline Banner -->
+      <div class="mastery-pipeline-box">
+        <div class="mastery-pipeline-text">
+          <span>LEARN</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          <span>UNDERSTAND</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          <span>RECALL</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          <span>APPLY</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          <span style="color: var(--accent-yellow);">CREATE</span>
+        </div>
+      </div>
+
+      <!-- Suggested Starting Point -->
+      <div class="starting-point-card">
+        <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--accent-green); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.5rem;">
+          <i class="fa-solid fa-compass"></i> Suggested Starting Point
+        </div>
+        <p style="margin-bottom: 0.9rem; color: var(--text-main);">
+          Begin with four foundational techniques: <strong>Feynman</strong>, <strong>Active Recall</strong>, <strong>Spaced Repetition</strong> and <strong>Dual Coding</strong>. Add the others when they are useful for the topic you are studying.
+        </p>
+        <p style="margin-bottom: 0.75rem; color: var(--text-muted); font-size: 0.96rem;">
+          The goal is not to memorise everything you encounter. It is to understand unfamiliar information, connect it with what you already know, and use it intelligently.
+        </p>
+        <p style="margin-bottom: 0; color: var(--text-subtle); font-size: 0.9rem; font-style: italic;">
+          A learning reference guide. Use it as a starting point and adapt the methods to your own subjects and learning style.
+        </p>
+      </div>
+
+      <!-- View-Only Security Notice Box -->
+      <div style="background: var(--card-inner); border: 1px dashed var(--border-color); border-radius: 10px; padding: 1.25rem 1.5rem; text-align: center; margin-top: 3.5rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted);">
+        <i class="fa-solid fa-lock" style="color: var(--accent-yellow); margin-right: 6px;"></i>
+        This learning reference guide is displayed in view-only mode. Content copying, automated scraping, printing, and file downloads are restricted to protect the author's original work.
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Floating Toast Notification on Copy/Right-click Attempt -->
+  <div id="securityToast" class="security-toast">
+    <i class="fa-solid fa-shield-halved" style="color: var(--accent-orange); font-size: 1.1rem;"></i>
+    <span id="securityToastMsg">Content is view-only. Copying and downloading are restricted.</span>
+  </div>
+
+  <!-- Interactive Cyber Creature Runner (Ground Patrol) -->
+  <div class="creature-track" id="creatureTrack">
+    <div class="creature-runner" id="creatureRunner">
+      <div class="creature-bubble" id="creatureBubble">&#9889; ACTIVE RECALL NOMINAL!</div>
+      <img src="creature.png" alt="Cyber Scout" class="creature-sprite" />
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 DHANANJAY A P &bull; Academic Portfolio &amp; Research Notes &bull; View-Only Mode</p>
+  </footer>
+
+  <script>
+    // =========================================================
+    // SECURITY & ANTI-COPY / ANTI-DOWNLOAD ENFORCEMENT
+    // =========================================================
+    let toastTimeout = null;
+    function showSecurityToast(message) {
+      const toast = document.getElementById('securityToast');
+      const toastMsg = document.getElementById('securityToastMsg');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message || "Content is view-only. Copying and downloading are restricted.";
+      toast.classList.add('show');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    function handleProtectedAction(e, reason) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      showSecurityToast(reason || "Protected document: copying, printing, and downloading are disabled.");
+      return false;
+    }
+
+    // 1. Prevent Right-Click Context Menu
+    document.addEventListener('contextmenu', e => {
+      handleProtectedAction(e, "Right-click is disabled to protect author's original work.");
+    });
+
+    // 2. Prevent Copy, Cut, and Paste events
+    document.addEventListener('copy', e => {
+      handleProtectedAction(e, "Text copying is disabled on this view-only guide.");
+    });
+    document.addEventListener('cut', e => {
+      handleProtectedAction(e, "Cut command is disabled on this view-only guide.");
+    });
+    document.addEventListener('paste', e => {
+      e.preventDefault();
+    });
+
+    // 3. Prevent Selection Start and Dragging
+    document.addEventListener('selectstart', e => {
+      e.preventDefault();
+      return false;
+    });
+    document.addEventListener('dragstart', e => {
+      e.preventDefault();
+      return false;
+    });
+
+    // 4. Intercept Keyboard Shortcuts (Ctrl+C, Ctrl+X, Ctrl+A, Ctrl+P, Ctrl+S, Ctrl+U)
+    document.addEventListener('keydown', e => {
+      const isCtrlOrMeta = e.ctrlKey || e.metaKey;
+
+      if (isCtrlOrMeta && (e.key === 'c' || e.key === 'C' || e.key === 'x' || e.key === 'X')) {
+        handleProtectedAction(e, "Copying is restricted on this document.");
+      }
+      if (isCtrlOrMeta && (e.key === 'a' || e.key === 'A')) {
+        handleProtectedAction(e, "Selecting text is disabled.");
+      }
+      if (isCtrlOrMeta && (e.key === 'p' || e.key === 'P')) {
+        handleProtectedAction(e, "Printing and saving to PDF are disabled.");
+      }
+      if (isCtrlOrMeta && (e.key === 's' || e.key === 'S')) {
+        handleProtectedAction(e, "Saving document is disabled.");
+      }
+      if (isCtrlOrMeta && (e.key === 'u' || e.key === 'U')) {
+        handleProtectedAction(e, "Source inspection is restricted.");
+      }
+    });
+
+    // =========================================================
+    // SPOTLIGHT & READING PROGRESS BAR
+    // =========================================================
+    window.addEventListener('mousemove', e => {
+      document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
+      document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
+    });
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const bar = document.getElementById('progressBar');
+      if (bar) bar.style.width = scrolled + '%';
+    });
+
+    // =========================================================
+    // THEME TOGGLE (DARK / LIGHT)
+    // =========================================================
+    function toggleTheme() {
+      const current = document.body.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', next);
+      localStorage.setItem('portfolio-theme', next);
+
+      const themeText = document.getElementById('themeText');
+      const themeIcon = document.querySelector('#themeBtn i');
+      if (next === 'light') {
+        if (themeText) themeText.textContent = 'Dark';
+        if (themeIcon) themeIcon.className = 'fa-solid fa-moon';
+      } else {
+        if (themeText) themeText.textContent = 'Light';
+        if (themeIcon) themeIcon.className = 'fa-solid fa-sun';
+      }
+    }
+
+    (function() {
+      const saved = localStorage.getItem('portfolio-theme') || 'dark';
+      document.body.setAttribute('data-theme', saved);
+      const themeText = document.getElementById('themeText');
+      const themeIcon = document.querySelector('#themeBtn i');
+      if (themeText && themeIcon) {
+        if (saved === 'light') {
+          themeText.textContent = 'Dark';
+          themeIcon.className = 'fa-solid fa-moon';
+        } else {
+          themeText.textContent = 'Light';
+          themeIcon.className = 'fa-solid fa-sun';
+        }
+      }
+    })();
+
+    // =========================================================
+    // CREATURE RUNNER SCOUT (PATROL)
+    // =========================================================
+    function triggerCreatureRun() {
+      const runner = document.getElementById('creatureRunner');
+      if (!runner) return;
+      runner.classList.add('active');
+      setTimeout(() => {
+        runner.classList.remove('active');
+        setTimeout(triggerCreatureRun, 10000);
+      }, 9200);
+    }
+    setTimeout(triggerCreatureRun, 2000);
+  </script>
+</body>
+</html>

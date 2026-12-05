@@ -28,6 +28,7 @@ A fast, zero-dependency academic portfolio, CV, and research blog designed to sh
 | File | Description |
 | :--- | :--- |
 | `index.html` | Complete single-page portfolio, CV matrix, interactive console, and works showcase |
+| `the-art-of-learning.html` | Protected view-only cognitive science guide: *"The Art of Learning"* (anti-copy & anti-download) |
 | `fear-of-being-too-much.html` | Protected view-only psychology essay: *"The Fear of Being Too Much"* (anti-copy & anti-download) |
 | `blog-post.html` | Research publication landing page for ESP32 firmware security with pending notice badge |
 | `profile.png` | Official high-resolution portrait photograph |
@@ -48,7 +49,7 @@ A fast, zero-dependency academic portfolio, CV, and research blog designed to sh
 4. Make sure it is set to **Public**, and check **Add a README file** (or leave unchecked if uploading this README). Click **Create repository**.
 5. In your new repository on GitHub:
    - Click **Add file** &rarr; **Upload files**.
-   - Drag and drop `index.html`, `fear-of-being-too-much.html`, `blog-post.html`, `profile.png`, `cv.pdf`, `creature.png`, `sorry-creature.png`, and `README.md` into the browser window.
+   - Drag and drop `index.html`, `the-art-of-learning.html`, `fear-of-being-too-much.html`, `blog-post.html`, `profile.png`, `cv.pdf`, `creature.png`, `sorry-creature.png`, and `README.md` into the browser window.
    - Click **Commit changes**.
 6. Go to **Settings** (tab at the top of your repository) &rarr; **Pages** (on the left sidebar):
    - Under *Build and deployment* &rarr; *Branch*, select `main` (or `master`) and folder `/ (root)`.

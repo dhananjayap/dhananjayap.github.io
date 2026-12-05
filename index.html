@@ -2693,7 +2693,34 @@
         </div>
       </div>
 
-      <!-- Essay 1: Human Psychology & Behavioral Science (New!) -->
+      <!-- Essay 1: Cognitive Science & Learning Engineering (New!) -->
+      <article class="note-card" style="margin-bottom: 2rem; border-color: rgba(255, 106, 0, 0.35);">
+        <div class="note-meta">
+          <span><i class="fa-regular fa-calendar"></i> DECEMBER 2026</span>
+          <span>&bull;</span>
+          <span style="color: var(--accent-yellow); font-weight: 700;"><i class="fa-solid fa-shield-halved"></i> VIEW-ONLY PROTECTED</span>
+          <span>&bull;</span>
+          <span style="color: var(--accent-orange); font-weight: 700;">COGNITIVE SCIENCE &amp; LEARNING ENGINEERING</span>
+        </div>
+        <h3 class="note-title">
+          <a href="the-art-of-learning.html">
+            The Art of Learning: A Practical Guide to Memory Enhancement &amp; Understanding
+          </a>
+        </h3>
+        <p class="note-abstract">
+          A structured reference guide on how human memory encodes, stores, and retrieves knowledge. Breaks down 10 evidence-based techniques (Feynman, Active Recall, Spaced Repetition, Dual Coding, Interleaving, Memory Palace, Chunking, Pomodoro, Elaborative Interrogation, Mnemonics), a unified 6-stage learning system, and a practical 60-minute KTU study blueprint.
+        </p>
+        <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+          <a href="the-art-of-learning.html" class="btn btn-primary" style="padding: 0.45rem 1.15rem;">
+            <i class="fa-solid fa-book-open"></i> Read Full Guide (View-Only)
+          </a>
+          <button class="btn btn-outline" style="padding: 0.45rem 1rem;" onclick="openDriveModal('the-art-of-learning.html', 'The Art of Learning &mdash; DHANANJAY A P')">
+            <i class="fa-solid fa-eye" style="color: var(--accent-yellow);"></i> Quick In-Browser View
+          </button>
+        </div>
+      </article>
+
+      <!-- Essay 2: Human Psychology & Behavioral Science -->
       <article class="note-card" style="margin-bottom: 2rem; border-color: rgba(255, 106, 0, 0.35);">
         <div class="note-meta">
           <span><i class="fa-regular fa-calendar"></i> NOVEMBER 2026</span>
@@ -2720,7 +2747,7 @@
         </div>
       </article>
 
-      <!-- Essay 2: ESP32 Hardware Security -->
+      <!-- Essay 3: ESP32 Hardware Security -->
       <article class="note-card">
         <div class="note-meta">
           <span><i class="fa-regular fa-calendar"></i> OCTOBER 2026</span>
@@ -2784,6 +2811,10 @@
         <div class="cmd-item" onclick="jumpTo('#notes')">
           <div class="cmd-item-title"><i class="fa-solid fa-book-open"></i> Research Blog & Publications</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">#notes</span>
+        </div>
+        <div class="cmd-item" onclick="window.location.href='the-art-of-learning.html'">
+          <div class="cmd-item-title"><i class="fa-solid fa-graduation-cap" style="color: var(--accent-yellow);"></i> Guide: The Art of Learning</div>
+          <span style="font-family: var(--font-mono); font-size: 0.72rem;">View-Only</span>
         </div>
         <div class="cmd-item" onclick="window.location.href='fear-of-being-too-much.html'">
           <div class="cmd-item-title"><i class="fa-solid fa-brain" style="color: var(--accent-orange);"></i> Essay: The Fear of Being Too Much</div>
@@ -3353,8 +3384,10 @@
         case 'blog':
         case 'psychology':
         case 'essay':
+        case 'learning':
           rLine.innerHTML = `
             <div style="color: var(--accent-orange); font-weight: 700; margin-bottom: 4px;">[RESEARCH NOTES &amp; ESSAYS]</div>
+            <div>&bull; <a href="the-art-of-learning.html" style="color: var(--accent-yellow); font-weight: bold;">The Art of Learning</a> (Memory enhancement &amp; 10 learning techniques) <span style="color:var(--text-subtle); font-size:0.75rem;">[View-Only]</span></div>
             <div>&bull; <a href="fear-of-being-too-much.html" style="color: var(--accent-yellow); font-weight: bold;">The Fear of Being Too Much</a> (Gen Z, ambition &amp; self-censorship) <span style="color:var(--text-subtle); font-size:0.75rem;">[View-Only]</span></div>
             <div>&bull; <a href="blog-post.html" style="color: var(--text-muted);">Securing the Connected Edge (ESP32)</a> <span style="color:var(--text-subtle); font-size:0.75rem;">[Publishing Soon]</span></div>
           `;
