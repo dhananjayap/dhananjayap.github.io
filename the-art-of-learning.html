@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; frame-src 'self' https://drive.google.com; object-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
   <title>The Art of Learning &mdash; DHANANJAY A P</title>
   <link rel="icon" type="image/png" href="profile.png">
 
@@ -12,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <style>
     :root {
@@ -925,7 +927,7 @@
     }
   </style>
 </head>
-<body oncontextmenu="handleProtectedAction(event, 'Right-click and inspecting are disabled on this document.')">
+<body>
 
   <!-- Ambient Spotlight Torch -->
   <div class="spotlight"></div>
@@ -947,7 +949,7 @@
         </div>
       </div>
       <div>
-        <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle Dark/Light Mode">
+        <button class="theme-toggle" id="themeBtn" aria-label="Toggle Dark/Light Mode">
           <i class="fa-solid fa-moon"></i>
           <span id="themeText">Light</span>
         </button>
@@ -1560,146 +1562,6 @@
     <p>&copy; 2026 DHANANJAY A P &bull; Academic Portfolio &amp; Research Notes &bull; View-Only Mode</p>
   </footer>
 
-  <script>
-    // =========================================================
-    // SECURITY & ANTI-COPY / ANTI-DOWNLOAD ENFORCEMENT
-    // =========================================================
-    let toastTimeout = null;
-    function showSecurityToast(message) {
-      const toast = document.getElementById('securityToast');
-      const toastMsg = document.getElementById('securityToastMsg');
-      if (!toast || !toastMsg) return;
-
-      toastMsg.textContent = message || "Content is view-only. Copying and downloading are restricted.";
-      toast.classList.add('show');
-
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3000);
-    }
-
-    function handleProtectedAction(e, reason) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      showSecurityToast(reason || "Protected document: copying, printing, and downloading are disabled.");
-      return false;
-    }
-
-    // 1. Prevent Right-Click Context Menu
-    document.addEventListener('contextmenu', e => {
-      handleProtectedAction(e, "Right-click is disabled to protect author's original work.");
-    });
-
-    // 2. Prevent Copy, Cut, and Paste events
-    document.addEventListener('copy', e => {
-      handleProtectedAction(e, "Text copying is disabled on this view-only guide.");
-    });
-    document.addEventListener('cut', e => {
-      handleProtectedAction(e, "Cut command is disabled on this view-only guide.");
-    });
-    document.addEventListener('paste', e => {
-      e.preventDefault();
-    });
-
-    // 3. Prevent Selection Start and Dragging
-    document.addEventListener('selectstart', e => {
-      e.preventDefault();
-      return false;
-    });
-    document.addEventListener('dragstart', e => {
-      e.preventDefault();
-      return false;
-    });
-
-    // 4. Intercept Keyboard Shortcuts (Ctrl+C, Ctrl+X, Ctrl+A, Ctrl+P, Ctrl+S, Ctrl+U)
-    document.addEventListener('keydown', e => {
-      const isCtrlOrMeta = e.ctrlKey || e.metaKey;
-
-      if (isCtrlOrMeta && (e.key === 'c' || e.key === 'C' || e.key === 'x' || e.key === 'X')) {
-        handleProtectedAction(e, "Copying is restricted on this document.");
-      }
-      if (isCtrlOrMeta && (e.key === 'a' || e.key === 'A')) {
-        handleProtectedAction(e, "Selecting text is disabled.");
-      }
-      if (isCtrlOrMeta && (e.key === 'p' || e.key === 'P')) {
-        handleProtectedAction(e, "Printing and saving to PDF are disabled.");
-      }
-      if (isCtrlOrMeta && (e.key === 's' || e.key === 'S')) {
-        handleProtectedAction(e, "Saving document is disabled.");
-      }
-      if (isCtrlOrMeta && (e.key === 'u' || e.key === 'U')) {
-        handleProtectedAction(e, "Source inspection is restricted.");
-      }
-    });
-
-    // =========================================================
-    // SPOTLIGHT & READING PROGRESS BAR
-    // =========================================================
-    window.addEventListener('mousemove', e => {
-      document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
-      document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
-    });
-
-    window.addEventListener('scroll', () => {
-      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const bar = document.getElementById('progressBar');
-      if (bar) bar.style.width = scrolled + '%';
-    });
-
-    // =========================================================
-    // THEME TOGGLE (DARK / LIGHT)
-    // =========================================================
-    function toggleTheme() {
-      const current = document.body.getAttribute('data-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.body.setAttribute('data-theme', next);
-      localStorage.setItem('portfolio-theme', next);
-
-      const themeText = document.getElementById('themeText');
-      const themeIcon = document.querySelector('#themeBtn i');
-      if (next === 'light') {
-        if (themeText) themeText.textContent = 'Dark';
-        if (themeIcon) themeIcon.className = 'fa-solid fa-moon';
-      } else {
-        if (themeText) themeText.textContent = 'Light';
-        if (themeIcon) themeIcon.className = 'fa-solid fa-sun';
-      }
-    }
-
-    (function() {
-      const saved = localStorage.getItem('portfolio-theme') || 'dark';
-      document.body.setAttribute('data-theme', saved);
-      const themeText = document.getElementById('themeText');
-      const themeIcon = document.querySelector('#themeBtn i');
-      if (themeText && themeIcon) {
-        if (saved === 'light') {
-          themeText.textContent = 'Dark';
-          themeIcon.className = 'fa-solid fa-moon';
-        } else {
-          themeText.textContent = 'Light';
-          themeIcon.className = 'fa-solid fa-sun';
-        }
-      }
-    })();
-
-    // =========================================================
-    // CREATURE RUNNER SCOUT (PATROL)
-    // =========================================================
-    function triggerCreatureRun() {
-      const runner = document.getElementById('creatureRunner');
-      if (!runner) return;
-      runner.classList.add('active');
-      setTimeout(() => {
-        runner.classList.remove('active');
-        setTimeout(triggerCreatureRun, 10000);
-      }, 9200);
-    }
-    setTimeout(triggerCreatureRun, 2000);
-  </script>
+  <script defer src="js/protected-essay.js"></script>
 </body>
 </html>

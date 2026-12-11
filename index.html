@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; frame-src 'self' https://drive.google.com; object-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
   <title>DHANANJAY A P &mdash; Portfolio & Curriculum Vitae</title>
   <link rel="icon" type="image/png" href="profile.png">
   
@@ -12,12 +14,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   
   <!-- KaTeX for LaTeX Math Formulas -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
 
   <style>
     :root {
@@ -2132,21 +2134,21 @@
         <span>DHANANJAY A P</span>
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#identity" class="nav-link active" onclick="closeMobileNav()">Identity</a></li>
-        <li><a href="#works" class="nav-link" onclick="closeMobileNav()">Works</a></li>
-        <li><a href="#console" class="nav-link" onclick="closeMobileNav()">Console</a></li>
-        <li><a href="#curriculum" class="nav-link" onclick="closeMobileNav()">CV & Skills</a></li>
-        <li><a href="#notes" class="nav-link" onclick="closeMobileNav()">Research Notes</a></li>
+        <li><a href="#identity" class="nav-link active" data-close-mobile-nav="true">Identity</a></li>
+        <li><a href="#works" class="nav-link" data-close-mobile-nav="true">Works</a></li>
+        <li><a href="#console" class="nav-link" data-close-mobile-nav="true">Console</a></li>
+        <li><a href="#curriculum" class="nav-link" data-close-mobile-nav="true">CV & Skills</a></li>
+        <li><a href="#notes" class="nav-link" data-close-mobile-nav="true">Research Notes</a></li>
       </ul>
       <div class="nav-controls">
-        <button class="cmd-trigger-btn" onclick="openCmdPalette()" aria-label="Open Command Palette">
+        <button class="cmd-trigger-btn" data-open-cmd="true" aria-label="Open Command Palette">
           <i class="fa-solid fa-magnifying-glass"></i> <kbd class="cmd-kbd">Ctrl K</kbd>
         </button>
-        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle Theme">
+        <button class="theme-btn" id="themeBtn" data-toggle-theme="true" aria-label="Toggle Theme">
           <i class="fa-solid fa-moon"></i>
           <span id="themeText">Light</span>
         </button>
-        <button class="mobile-nav-toggle" id="mobileNavToggle" onclick="toggleMobileNav(event)" aria-label="Open Navigation Options">
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open Navigation Options">
           <div class="three-bars-icon" aria-hidden="true">
             <span></span>
             <span></span>
@@ -2159,14 +2161,14 @@
   </nav>
 
   <!-- Mobile Navigation Drawer (Three-Bar Options Menu) -->
-  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="closeMobileNav()"></div>
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" data-close-mobile-nav="true"></div>
   <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation Options">
     <div class="mobile-drawer-header">
       <div class="drawer-header-brand">
         <span class="nav-logo-badge">ECE</span>
         <span>DHANANJAY A P</span>
       </div>
-      <button class="drawer-close-btn" onclick="closeMobileNav()" aria-label="Close Options Menu">
+      <button class="drawer-close-btn" data-close-mobile-nav="true" aria-label="Close Options Menu">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -2175,7 +2177,7 @@
     
     <ul class="mobile-drawer-links">
       <li>
-        <a href="#identity" onclick="mobileJumpTo('#identity')">
+        <a href="#identity" data-mobile-jump="#identity">
           <span class="drawer-link-icon"><i class="fa-solid fa-user-astronaut"></i></span>
           <span class="drawer-link-text">
             <span class="link-name">Identity</span>
@@ -2185,7 +2187,7 @@
         </a>
       </li>
       <li>
-        <a href="#works" onclick="mobileJumpTo('#works')">
+        <a href="#works" data-mobile-jump="#works">
           <span class="drawer-link-icon"><i class="fa-solid fa-microchip"></i></span>
           <span class="drawer-link-text">
             <span class="link-name">Works</span>
@@ -2195,7 +2197,7 @@
         </a>
       </li>
       <li>
-        <a href="#console" onclick="mobileJumpTo('#console')">
+        <a href="#console" data-mobile-jump="#console">
           <span class="drawer-link-icon"><i class="fa-solid fa-terminal"></i></span>
           <span class="drawer-link-text">
             <span class="link-name">Console</span>
@@ -2205,7 +2207,7 @@
         </a>
       </li>
       <li>
-        <a href="#curriculum" onclick="mobileJumpTo('#curriculum')">
+        <a href="#curriculum" data-mobile-jump="#curriculum">
           <span class="drawer-link-icon"><i class="fa-solid fa-graduation-cap"></i></span>
           <span class="drawer-link-text">
             <span class="link-name">CV &amp; Skills</span>
@@ -2215,7 +2217,7 @@
         </a>
       </li>
       <li>
-        <a href="#notes" onclick="mobileJumpTo('#notes')">
+        <a href="#notes" data-mobile-jump="#notes">
           <span class="drawer-link-icon"><i class="fa-solid fa-book-bookmark"></i></span>
           <span class="drawer-link-text">
             <span class="link-name">Research Notes</span>
@@ -2227,14 +2229,14 @@
     </ul>
 
     <div class="drawer-footer-actions">
-      <button class="drawer-action-btn primary" onclick="closeMobileNav(); openDriveModal('cv.pdf', 'DHANANJAY A P - Curriculum Vitae (PDF)');">
+      <button class="drawer-action-btn primary" data-close-mobile="true" data-drive-modal="cv.pdf" data-drive-title="DHANANJAY A P - Curriculum Vitae (PDF)">
         <i class="fa-solid fa-file-pdf"></i> View Official CV (PDF)
       </button>
       <div class="drawer-action-row">
-        <button class="drawer-action-btn secondary" onclick="closeMobileNav(); openCmdPalette();">
+        <button class="drawer-action-btn secondary" data-close-mobile="true" data-open-cmd="true">
           <i class="fa-solid fa-magnifying-glass"></i> Search
         </button>
-        <button class="drawer-action-btn secondary" onclick="toggleTheme()">
+        <button class="drawer-action-btn secondary" data-toggle-theme="true">
           <i class="fa-solid fa-circle-half-stroke"></i> Theme
         </button>
       </div>
@@ -2274,19 +2276,19 @@
           </div>
 
           <div class="action-row">
-            <button class="btn btn-primary" onclick="openDriveModal('cv.pdf', 'Curriculum Vitae (PDF) - DHANANJAY A P')">
+            <button class="btn btn-primary" data-drive-modal="cv.pdf" data-drive-title="Curriculum Vitae (PDF) - DHANANJAY A P">
               <i class="fa-solid fa-file-pdf"></i> View CV (PDF)
             </button>
-            <button class="btn btn-outline" onclick="copyContact()">
+            <button class="btn btn-outline" data-copy-contact="true">
               <i class="fa-regular fa-copy"></i> Copy Email
             </button>
-            <a href="https://github.com/dhananjayap" target="_blank" class="btn btn-outline">
+            <a href="https://github.com/dhananjayap" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               <i class="fa-brands fa-github"></i> GitHub
             </a>
-            <a href="https://www.linkedin.com/in/dhananjayap10" target="_blank" class="btn btn-outline">
+            <a href="https://www.linkedin.com/in/dhananjayap10" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               <i class="fa-brands fa-linkedin"></i> LinkedIn
             </a>
-            <a href="https://www.instagram.com/dhananjay_ap/" target="_blank" class="btn btn-outline">
+            <a href="https://www.instagram.com/dhananjay_ap/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               <i class="fa-brands fa-instagram"></i> Instagram
             </a>
           </div>
@@ -2305,10 +2307,10 @@
         <div class="wave-wrap">
           <canvas id="waveCanvas"></canvas>
           <div class="wave-controls">
-            <button class="wave-pill active" onclick="setBand('wifi', this)">2.4 GHz WiFi</button>
-            <button class="wave-pill" onclick="setBand('ble', this)">BLE 5.0</button>
-            <button class="wave-pill" onclick="setBand('lora', this)">LoRa 868MHz</button>
-            <button class="wave-pill" onclick="setBand('crypto', this)">Crypto Bus</button>
+            <button class="wave-pill active" data-band="wifi">2.4 GHz WiFi</button>
+            <button class="wave-pill" data-band="ble">BLE 5.0</button>
+            <button class="wave-pill" data-band="lora">LoRa 868MHz</button>
+            <button class="wave-pill" data-band="crypto">Crypto Bus</button>
           </div>
         </div>
       </div>
@@ -2379,7 +2381,7 @@
         <div class="lab-progress"><div class="lab-bar" id="labBar"></div></div>
 
         <div class="lab-controls">
-          <button class="btn btn-primary" id="runCryptoBtn" onclick="runCryptoVerification()">
+          <button class="btn btn-primary" id="runCryptoBtn">
             <i class="fa-solid fa-play"></i> Execute Verification Benchmark
           </button>
           <div class="lab-meta-tags">
@@ -2401,16 +2403,16 @@
 
       <!-- Category Filter Pills -->
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterCategory('all', this)">
+        <button class="filter-btn active" data-filter="all">
           <i class="fa-solid fa-layer-group"></i> All Works (3)
         </button>
-        <button class="filter-btn" onclick="filterCategory('iot', this)">
+        <button class="filter-btn" data-filter="iot">
           <i class="fa-solid fa-microchip"></i> Hardware & ESP32
         </button>
-        <button class="filter-btn" onclick="filterCategory('ai', this)">
+        <button class="filter-btn" data-filter="ai">
           <i class="fa-solid fa-robot"></i> Agentic AI Systems
         </button>
-        <button class="filter-btn" onclick="filterCategory('web', this)">
+        <button class="filter-btn" data-filter="web">
           <i class="fa-solid fa-code"></i> Java & SQL Systems
         </button>
       </div>
@@ -2440,7 +2442,7 @@
             </div>
           </div>
           <div class="card-actions">
-            <button class="btn btn-primary" onclick="openDriveModal('YOUR_RESEARCH_PAPER_DRIVE_ID', 'ESP32 Hardware Security Research Paper')">
+            <button class="btn btn-primary" data-drive-modal="YOUR_RESEARCH_PAPER_DRIVE_ID" data-drive-title="ESP32 Hardware Security Research Paper">
               <i class="fa-brands fa-google-drive"></i> Preview Paper (Drive)
             </button>
             <a href="blog-post.html" class="btn btn-outline">
@@ -2466,10 +2468,10 @@
             </div>
           </div>
           <div class="card-actions">
-            <button class="btn btn-primary" onclick="openDriveModal('YOUR_PROJECT_REPORT_DRIVE_ID', 'Agentic Coding & System Architecture Documentation')">
+            <button class="btn btn-primary" data-drive-modal="YOUR_PROJECT_REPORT_DRIVE_ID" data-drive-title="Agentic Coding & System Architecture Documentation">
               <i class="fa-brands fa-google-drive"></i> View Report (Drive)
             </button>
-            <a href="https://github.com/dhananjayap" target="_blank" class="btn btn-outline">
+            <a href="https://github.com/dhananjayap" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               <i class="fa-brands fa-github"></i> Repository
             </a>
           </div>
@@ -2492,10 +2494,10 @@
             </div>
           </div>
           <div class="card-actions">
-            <a href="https://github.com/dhananjayap" target="_blank" class="btn btn-outline">
+            <a href="https://github.com/dhananjayap" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               <i class="fa-brands fa-github"></i> View Repositories
             </a>
-            <button class="btn btn-outline" onclick="copyContact()">
+            <button class="btn btn-outline" data-copy-contact="true">
               <i class="fa-regular fa-envelope"></i> Contact Me
             </button>
           </div>
@@ -2540,18 +2542,18 @@
 
         <!-- Quick Shortcut Bar -->
         <div class="console-quick-bar">
-          <button class="cmd-pill" onclick="runConsoleCmd('about')"><i class="fa-regular fa-user"></i> about</button>
-          <button class="cmd-pill" onclick="runConsoleCmd('skills')"><i class="fa-solid fa-code"></i> skills</button>
-          <button class="cmd-pill" onclick="runConsoleCmd('projects')"><i class="fa-solid fa-microchip"></i> projects</button>
-          <button class="cmd-pill" onclick="runConsoleCmd('education')"><i class="fa-solid fa-graduation-cap"></i> education</button>
-          <button class="cmd-pill" onclick="runConsoleCmd('contact')"><i class="fa-regular fa-envelope"></i> contact</button>
-          <button class="cmd-pill" onclick="runConsoleCmd('telemetry')"><i class="fa-solid fa-chart-line"></i> telemetry</button>
-          <button class="cmd-pill" onclick="runConsoleCmd('creature')"><i class="fa-solid fa-paw"></i> scout</button>
-          <button class="cmd-pill" onclick="runConsoleCmd('clear')"><i class="fa-solid fa-broom"></i> clear</button>
+          <button class="cmd-pill" data-console-cmd="about"><i class="fa-regular fa-user"></i> about</button>
+          <button class="cmd-pill" data-console-cmd="skills"><i class="fa-solid fa-code"></i> skills</button>
+          <button class="cmd-pill" data-console-cmd="projects"><i class="fa-solid fa-microchip"></i> projects</button>
+          <button class="cmd-pill" data-console-cmd="education"><i class="fa-solid fa-graduation-cap"></i> education</button>
+          <button class="cmd-pill" data-console-cmd="contact"><i class="fa-regular fa-envelope"></i> contact</button>
+          <button class="cmd-pill" data-console-cmd="telemetry"><i class="fa-solid fa-chart-line"></i> telemetry</button>
+          <button class="cmd-pill" data-console-cmd="creature"><i class="fa-solid fa-paw"></i> scout</button>
+          <button class="cmd-pill" data-console-cmd="clear"><i class="fa-solid fa-broom"></i> clear</button>
         </div>
 
         <!-- Console Input -->
-        <form class="console-input-row" onsubmit="handleConsoleInput(event)">
+        <form class="console-input-row" id="consoleForm">
           <span class="console-prompt">dhananjay@node:~$</span>
           <input type="text" id="consoleInput" placeholder="type 'help', 'skills', 'about'..." autocomplete="off" />
         </form>
@@ -2566,7 +2568,7 @@
           <h2 class="section-title">Curriculum Vitae & Verified Milestones</h2>
         </div>
         <div>
-          <button class="btn btn-outline" onclick="openDriveModal('cv.pdf', 'DHANANJAY A P - Official Curriculum Vitae')">
+          <button class="btn btn-outline" data-drive-modal="cv.pdf" data-drive-title="DHANANJAY A P - Official Curriculum Vitae">
             <i class="fa-solid fa-file-pdf"></i> Inspect Full CV
           </button>
         </div>
@@ -2714,7 +2716,7 @@
           <a href="the-art-of-learning.html" class="btn btn-primary" style="padding: 0.45rem 1.15rem;">
             <i class="fa-solid fa-book-open"></i> Read Full Guide (View-Only)
           </a>
-          <button class="btn btn-outline" style="padding: 0.45rem 1rem;" onclick="openDriveModal('the-art-of-learning.html', 'The Art of Learning &mdash; DHANANJAY A P')">
+          <button class="btn btn-outline" style="padding: 0.45rem 1rem;" data-drive-modal="the-art-of-learning.html" data-drive-title="The Art of Learning &mdash; DHANANJAY A P">
             <i class="fa-solid fa-eye" style="color: var(--accent-yellow);"></i> Quick In-Browser View
           </button>
         </div>
@@ -2741,7 +2743,7 @@
           <a href="fear-of-being-too-much.html" class="btn btn-primary" style="padding: 0.45rem 1.15rem;">
             <i class="fa-solid fa-book-open"></i> Read Full Essay (View-Only)
           </a>
-          <button class="btn btn-outline" style="padding: 0.45rem 1rem;" onclick="openDriveModal('fear-of-being-too-much.html', 'The Fear of Being Too Much &mdash; DHANANJAY A P')">
+          <button class="btn btn-outline" style="padding: 0.45rem 1rem;" data-drive-modal="fear-of-being-too-much.html" data-drive-title="The Fear of Being Too Much &mdash; DHANANJAY A P">
             <i class="fa-solid fa-eye" style="color: var(--accent-yellow);"></i> Quick In-Browser View
           </button>
         </div>
@@ -2770,7 +2772,7 @@
           <a href="blog-post.html" class="btn btn-primary" style="padding: 0.45rem 1rem;">
             Read Note (Publishing Soon) <i class="fa-solid fa-arrow-right" style="font-size: 0.8rem;"></i>
           </a>
-          <button class="btn btn-outline" style="padding: 0.45rem 1rem;" onclick="openDriveModal('YOUR_RESEARCH_PAPER_DRIVE_ID', 'Full Research Paper: ESP32 Security')">
+          <button class="btn btn-outline" style="padding: 0.45rem 1rem;" data-drive-modal="YOUR_RESEARCH_PAPER_DRIVE_ID" data-drive-title="Full Research Paper: ESP32 Security">
             <i class="fa-brands fa-google-drive" style="color: var(--accent-yellow);"></i> Preview Paper on Drive
           </button>
         </div>
@@ -2780,51 +2782,51 @@
   </main>
 
   <!-- Command Palette Modal (Ctrl + K) -->
-  <div class="cmd-overlay" id="cmdOverlay" onclick="closeCmdPalette(event)">
-    <div class="cmd-modal" onclick="event.stopPropagation()">
+  <div class="cmd-overlay" id="cmdOverlay">
+    <div class="cmd-modal">
       <div class="cmd-search-row">
         <i class="fa-solid fa-magnifying-glass" style="color: var(--accent-orange);"></i>
-        <input type="text" id="cmdSearchInput" placeholder="Quick search or jump to section..." oninput="filterCmdList(this.value)" autocomplete="off" />
-        <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
+        <input type="text" id="cmdSearchInput" placeholder="Quick search or jump to section..." autocomplete="off" />
+        <kbd data-close-cmd="true" style="cursor:pointer;">ESC</kbd>
       </div>
       <div class="cmd-list" id="cmdList">
-        <div class="cmd-item" onclick="jumpTo('#identity')">
+        <div class="cmd-item" data-jump="#identity">
           <div class="cmd-item-title"><i class="fa-solid fa-user"></i> Identity & Profile</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">#identity</span>
         </div>
-        <div class="cmd-item" onclick="openDriveModal('cv.pdf', 'Curriculum Vitae (PDF)'); closeCmdPalette();">
+        <div class="cmd-item" data-close-cmd="true" data-drive-modal="cv.pdf" data-drive-title="Curriculum Vitae (PDF)">
           <div class="cmd-item-title"><i class="fa-solid fa-file-pdf" style="color: var(--accent-red);"></i> View Curriculum Vitae (PDF)</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">PDF Modal</span>
         </div>
-        <div class="cmd-item" onclick="jumpTo('#works')">
+        <div class="cmd-item" data-jump="#works">
           <div class="cmd-item-title"><i class="fa-solid fa-microchip"></i> Engineering Works & Projects</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">#works</span>
         </div>
-        <div class="cmd-item" onclick="jumpTo('#console')">
+        <div class="cmd-item" data-jump="#console">
           <div class="cmd-item-title"><i class="fa-solid fa-terminal"></i> Interactive Cyber Console</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">#console</span>
         </div>
-        <div class="cmd-item" onclick="jumpTo('#curriculum')">
+        <div class="cmd-item" data-jump="#curriculum">
           <div class="cmd-item-title"><i class="fa-solid fa-graduation-cap"></i> CV, Education & Skills</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">#curriculum</span>
         </div>
-        <div class="cmd-item" onclick="jumpTo('#notes')">
+        <div class="cmd-item" data-jump="#notes">
           <div class="cmd-item-title"><i class="fa-solid fa-book-open"></i> Research Blog & Publications</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">#notes</span>
         </div>
-        <div class="cmd-item" onclick="window.location.href='the-art-of-learning.html'">
+        <div class="cmd-item" data-nav-href="the-art-of-learning.html">
           <div class="cmd-item-title"><i class="fa-solid fa-graduation-cap" style="color: var(--accent-yellow);"></i> Guide: The Art of Learning</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">View-Only</span>
         </div>
-        <div class="cmd-item" onclick="window.location.href='fear-of-being-too-much.html'">
+        <div class="cmd-item" data-nav-href="fear-of-being-too-much.html">
           <div class="cmd-item-title"><i class="fa-solid fa-brain" style="color: var(--accent-orange);"></i> Essay: The Fear of Being Too Much</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">View-Only</span>
         </div>
-        <div class="cmd-item" onclick="copyContact(); closeCmdPalette();">
+        <div class="cmd-item" data-close-cmd="true" data-copy-contact="true">
           <div class="cmd-item-title"><i class="fa-regular fa-copy"></i> Copy Email Address</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">Clipboard</span>
         </div>
-        <div class="cmd-item" onclick="toggleTheme(); closeCmdPalette();">
+        <div class="cmd-item" data-close-cmd="true" data-toggle-theme="true">
           <div class="cmd-item-title"><i class="fa-solid fa-circle-half-stroke"></i> Toggle Dark / Light Theme</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">Theme</span>
         </div>
@@ -2833,13 +2835,13 @@
   </div>
 
   <!-- Document Viewer Modal (Google Drive Integration) -->
-  <div class="modal-overlay" id="driveModal" onclick="closeDriveModal(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
+  <div class="modal-overlay" id="driveModal">
+    <div class="modal-box">
       <div class="modal-header-bar">
         <div class="modal-title-text" id="modalTitle">
           <i class="fa-brands fa-google-drive" style="color: var(--accent-yellow);"></i> Document Viewport
         </div>
-        <button class="modal-close-btn" onclick="closeDriveModal()">&times;</button>
+        <button class="modal-close-btn" data-close-drive="true">&times;</button>
       </div>
       <div class="modal-frame-viewport">
         <iframe id="driveFrame" src="" allow="autoplay"></iframe>
@@ -2854,10 +2856,10 @@
           <h3>DOCUMENT WILL BE PUBLISHED SOON</h3>
           <p>The full technical paper and verification documentation for "<strong id="csDocTitle" style="color: var(--accent-orange);">Research Document</strong>" is currently undergoing peer review and will be published to Google Drive shortly.</p>
           <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;">
-            <button class="btn btn-primary" onclick="closeDriveModal()">
+            <button class="btn btn-primary" data-close-drive="true">
               <i class="fa-solid fa-arrow-left"></i> Return to Portfolio
             </button>
-            <button class="btn btn-outline" onclick="openDriveModal('cv.pdf', 'Curriculum Vitae (PDF) - DHANANJAY A P')">
+            <button class="btn btn-outline" data-drive-modal="cv.pdf" data-drive-title="Curriculum Vitae (PDF) - DHANANJAY A P">
               <i class="fa-solid fa-file-pdf"></i> View Current CV (PDF)
             </button>
           </div>
@@ -2876,790 +2878,11 @@
     <p>&copy; 2026 DHANANJAY A P &bull; Portfolio & Academic Records &bull; Hosted on GitHub Pages</p>
   </footer>
 
-  <script>
-    // 1. Mouse Spotlight Tracker
-    window.addEventListener('mousemove', e => {
-      document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
-      document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
-    });
-
-    // 2. 3D Tilt on the Rectangular Portrait Card
-    const portraitCard = document.getElementById('portraitCard');
-    if (portraitCard) {
-      portraitCard.addEventListener('mousemove', e => {
-        const rect = portraitCard.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -6;
-        const rotateY = ((x - centerX) / centerX) * 6;
-        portraitCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-      });
-
-      portraitCard.addEventListener('mouseleave', () => {
-        portraitCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      });
-    }
-
-    // 3. Live Telemetry Clock (Kozhikode, IST)
-    function updateClock() {
-      const now = new Date();
-      const options = { timeZone: 'Asia/Kolkata', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
-      const istTime = now.toLocaleTimeString('en-GB', options);
-      const clockEl = document.getElementById('liveClock');
-      if (clockEl) clockEl.textContent = `IST ${istTime}`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    // 4. Theme Toggle (Institutional Dark / Light)
-    function toggleTheme() {
-      const current = document.body.getAttribute('data-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.body.setAttribute('data-theme', next);
-      localStorage.setItem('portfolio-theme', next);
-      
-      const themeText = document.getElementById('themeText');
-      const themeIcon = document.querySelector('#themeBtn i');
-      if (next === 'light') {
-        themeText.textContent = 'Dark';
-        themeIcon.className = 'fa-solid fa-moon';
-      } else {
-        themeText.textContent = 'Light';
-        themeIcon.className = 'fa-solid fa-sun';
-      }
-    }
-
-    (function() {
-      const saved = localStorage.getItem('portfolio-theme') || 'dark';
-      document.body.setAttribute('data-theme', saved);
-      const themeText = document.getElementById('themeText');
-      const themeIcon = document.querySelector('#themeBtn i');
-      if (themeText && themeIcon) {
-        if (saved === 'light') {
-          themeText.textContent = 'Dark';
-          themeIcon.className = 'fa-solid fa-moon';
-        } else {
-          themeText.textContent = 'Light';
-          themeIcon.className = 'fa-solid fa-sun';
-        }
-      }
-    })();
-
-    // 4b. Responsive Mobile Drawer Navigation Handlers (3-Bar Options)
-    function toggleMobileNav(e) {
-      if (e) {
-        e.stopPropagation();
-        e.preventDefault();
-      }
-      const drawer = document.getElementById('mobileNavDrawer');
-      const overlay = document.getElementById('mobileDrawerOverlay');
-      const toggleBtn = document.getElementById('mobileNavToggle');
-      if (!drawer) return;
-
-      const isOpen = drawer.classList.contains('open');
-      if (isOpen) {
-        closeMobileNav();
-      } else {
-        drawer.classList.add('open');
-        if (overlay) overlay.classList.add('show');
-        if (toggleBtn) toggleBtn.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-    }
-
-    function closeMobileNav() {
-      const drawer = document.getElementById('mobileNavDrawer');
-      const overlay = document.getElementById('mobileDrawerOverlay');
-      const toggleBtn = document.getElementById('mobileNavToggle');
-      if (drawer) drawer.classList.remove('open');
-      if (overlay) overlay.classList.remove('show');
-      if (toggleBtn) toggleBtn.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-
-    function mobileJumpTo(targetSelector) {
-      closeMobileNav();
-      setTimeout(() => {
-        const target = document.querySelector(targetSelector);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 150);
-    }
-
-    // Close mobile drawer on tap outside
-    document.addEventListener('click', (e) => {
-      const drawer = document.getElementById('mobileNavDrawer');
-      const toggleBtn = document.getElementById('mobileNavToggle');
-      if (drawer && drawer.classList.contains('open')) {
-        if (!drawer.contains(e.target) && (!toggleBtn || !toggleBtn.contains(e.target))) {
-          closeMobileNav();
-        }
-      }
-    });
-
-    // Close on ESC key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeMobileNav();
-      }
-    });
-
-    // 5. Scroll Progress Indicator & Scrollspy
-    window.addEventListener('scroll', () => {
-      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const bar = document.getElementById('progressBar');
-      if (bar) bar.style.width = scrolled + '%';
-
-      const sections = ['identity', 'works', 'console', 'curriculum', 'notes'];
-      let currentSection = '';
-      sections.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 180 && rect.bottom >= 180) currentSection = id;
-        }
-      });
-      if (currentSection) {
-        document.querySelectorAll('.nav-links a, .mobile-drawer-links a').forEach(a => {
-          if (a.getAttribute('href') === '#' + currentSection) {
-            a.classList.add('active');
-          } else {
-            a.classList.remove('active');
-          }
-        });
-      }
-    });
-
-    // 6. Kinetic Typewriter Title
-    const typewriterPhrases = [
-      "Researcher & Content Strategist",
-      "B.Tech ECE Student &bull; AWH Engineering",
-      "Aspiring Cybersecurity Professional",
-      "ESP32 & Hardware Security Researcher",
-      "Certified Agentic Software Developer",
-      "Active Isha Foundation Volunteer"
-    ];
-    let tPhraseIdx = 0;
-    let tCharIdx = 0;
-    let tIsDeleting = false;
-    const typewriterEl = document.getElementById('typewriter');
-
-    function typeLoop() {
-      const current = typewriterPhrases[tPhraseIdx];
-      if (tIsDeleting) {
-        typewriterEl.innerHTML = current.substring(0, tCharIdx - 1);
-        tCharIdx--;
-      } else {
-        typewriterEl.innerHTML = current.substring(0, tCharIdx + 1);
-        tCharIdx++;
-      }
-
-      let speed = tIsDeleting ? 25 : 55;
-
-      if (!tIsDeleting && tCharIdx === current.length) {
-        speed = 2000;
-        tIsDeleting = true;
-      } else if (tIsDeleting && tCharIdx === 0) {
-        tIsDeleting = false;
-        tPhraseIdx = (tPhraseIdx + 1) % typewriterPhrases.length;
-        speed = 350;
-      }
-
-      setTimeout(typeLoop, speed);
-    }
-    typeLoop();
-
-    // 7. Interactive RF Signal Wave Oscillogram with Band Selector
-    let waveConfig = {
-      freq1: 0.04,
-      freq2: 0.08,
-      amp1: 14,
-      amp2: 4,
-      speed: 0.045,
-      color: '#ff6a00'
-    };
-
-    function setBand(type, btn) {
-      document.querySelectorAll('.wave-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const ind = document.getElementById('bandIndicator');
-
-      if (type === 'wifi') {
-        waveConfig = { freq1: 0.04, freq2: 0.08, amp1: 14, amp2: 4, speed: 0.045, color: '#ff6a00' };
-        ind.textContent = 'BAND: 2.4 GHz WiFi (802.11 b/g/n)';
-      } else if (type === 'ble') {
-        waveConfig = { freq1: 0.08, freq2: 0.16, amp1: 8, amp2: 3, speed: 0.08, color: '#10b981' };
-        ind.textContent = 'BAND: BLE 5.0 (2.402 - 2.480 GHz)';
-      } else if (type === 'lora') {
-        waveConfig = { freq1: 0.015, freq2: 0.03, amp1: 20, amp2: 5, speed: 0.02, color: '#ffb703' };
-        ind.textContent = 'BAND: LoRa Sub-GHz (868 / 915 MHz)';
-      } else if (type === 'crypto') {
-        waveConfig = { freq1: 0.12, freq2: 0.24, amp1: 16, amp2: 8, speed: 0.11, color: '#ff2a00' };
-        ind.textContent = 'BUS: AES-256 SPI Flash Encryption';
-      }
-    }
-
-    (function initWaveCanvas() {
-      const canvas = document.getElementById('waveCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let t = 0;
-
-      function resize() {
-        canvas.width = canvas.parentElement.offsetWidth;
-        canvas.height = 55;
-      }
-      resize();
-      window.addEventListener('resize', resize);
-
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
-        // Background grid
-        ctx.strokeStyle = '#181a24';
-        ctx.lineWidth = 1;
-        for (let x = 0; x < canvas.width; x += 30) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, canvas.height);
-          ctx.stroke();
-        }
-
-        // Signal Trace
-        ctx.beginPath();
-        ctx.lineWidth = 1.8;
-        ctx.strokeStyle = waveConfig.color;
-
-        const mid = canvas.height / 2;
-        for (let x = 0; x < canvas.width; x++) {
-          const y = mid + Math.sin(x * waveConfig.freq1 + t) * waveConfig.amp1 * Math.cos(x * 0.01 + t * 0.5) + (Math.sin(x * waveConfig.freq2 + t * 1.5) * waveConfig.amp2);
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-
-        t += waveConfig.speed;
-        requestAnimationFrame(draw);
-      }
-      draw();
-    })();
-
-    // 8. Interactive Hero Particle Mesh Canvas
-    (function initInteractiveCanvas() {
-      const canvas = document.getElementById('interactiveCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let width, height;
-      let particles = [];
-      const mouse = { x: null, y: null, radius: 110 };
-
-      function resize() {
-        width = canvas.width = canvas.parentElement.offsetWidth;
-        height = canvas.height = canvas.parentElement.offsetHeight;
-      }
-      resize();
-      window.addEventListener('resize', resize);
-
-      window.addEventListener('mousemove', e => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-      });
-
-      window.addEventListener('mouseleave', () => {
-        mouse.x = null;
-        mouse.y = null;
-      });
-
-      const colors = ['#ff2a00', '#ff6a00', '#ffb703'];
-      const count = Math.min(Math.floor(width / 22), 48);
-
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.75,
-          vy: (Math.random() - 0.5) * 0.75,
-          radius: Math.random() * 2 + 1,
-          color: colors[Math.floor(Math.random() * colors.length)]
-        });
-      }
-
-      function animate() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-
-          if (mouse.x !== null && mouse.y !== null) {
-            const dx = p.x - mouse.x;
-            const dy = p.y - mouse.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < mouse.radius) {
-              p.x += (dx / dist) * 1.6;
-              p.y += (dy / dist) * 1.6;
-            }
-          }
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
-
-          for (let j = i + 1; j < particles.length; j++) {
-            const p2 = particles[j];
-            const dx = p.x - p2.x;
-            const dy = p.y - p2.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 85) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(255, 106, 0, ${0.28 * (1 - dist / 85)})`;
-              ctx.lineWidth = 0.8;
-              ctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(animate);
-      }
-      animate();
-    })();
-
-    // 9. Interactive Cryptographic Verification Engine Simulator
-    let isVerifying = false;
-    function runCryptoVerification() {
-      if (isVerifying) return;
-      isVerifying = true;
-
-      const btn = document.getElementById('runCryptoBtn');
-      const display = document.getElementById('labDisplay');
-      const bar = document.getElementById('labBar');
-      const stat = document.getElementById('labStat');
-
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Running Verification...';
-      stat.innerHTML = '<span class="status-dot" style="background-color:var(--accent-yellow); box-shadow:0 0 10px var(--accent-yellow);"></span> VERIFYING HARDWARE';
-      display.innerHTML = '';
-      bar.style.width = '0%';
-
-      const steps = [
-        { msg: "[STAGE 1/4] Reading write-protected eFuse Block 0 (RSA-3072 PubKey Digest)...", delay: 400, pct: 25 },
-        { msg: "[STAGE 2/4] Computing SHA-256 integrity hash over binary image (0x1000 - 0x1E0000)...", delay: 900, pct: 55 },
-        { msg: "[STAGE 3/4] Authenticating ECDSA signature using constant-time comparator...", delay: 1400, pct: 85 },
-        { msg: "[STAGE 4/4] Hardware Root of Trust Authenticated &bull; Memory Integrity: 100% [PASSED]", delay: 1900, pct: 100 }
-      ];
-
-      steps.forEach((s, idx) => {
-        setTimeout(() => {
-          const line = document.createElement('div');
-          if (idx === steps.length - 1) {
-            line.style.color = '#10b981';
-            line.style.fontWeight = 'bold';
-          } else {
-            line.style.color = '#e4e4e7';
-          }
-          line.innerHTML = s.msg;
-          display.appendChild(line);
-          display.scrollTop = display.scrollHeight;
-          bar.style.width = s.pct + '%';
-
-          if (idx === steps.length - 1) {
-            isVerifying = false;
-            btn.disabled = false;
-            btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Rerun Verification';
-            stat.innerHTML = '<span class="status-dot"></span> ROOT OF TRUST VERIFIED';
-            showToast("ESP32 Cryptographic Benchmark: 100% PASSED");
-          }
-        }, s.delay);
-      });
-    }
-
-    // 10. 3D Perspective Tilt on Project Cards
-    document.querySelectorAll('.tilt-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -5;
-        const rotateY = ((x - centerX) / centerX) * 5;
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.018, 1.018, 1.018)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      });
-    });
-
-    // 11. Instant Category Filter
-    function filterCategory(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const cards = document.querySelectorAll('.tilt-card');
-      cards.forEach(card => {
-        if (cat === 'all' || card.getAttribute('data-category') === cat) {
-          card.style.display = 'flex';
-          card.style.opacity = '0';
-          setTimeout(() => { card.style.opacity = '1'; }, 30);
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-
-    // 12. Interactive Cyber Command Console (Shell)
-    function handleConsoleInput(e) {
-      e.preventDefault();
-      const input = document.getElementById('consoleInput');
-      const cmd = input.value.trim().toLowerCase();
-      if (cmd) {
-        runConsoleCmd(cmd);
-        input.value = '';
-      }
-    }
-
-    function runConsoleCmd(cmd) {
-      const body = document.getElementById('consoleBody');
-      const pLine = document.createElement('div');
-      pLine.className = 'console-line';
-      pLine.innerHTML = `<span class="console-prompt">dhananjay@node:~$</span> <span style="color:#ffffff;">${cmd}</span>`;
-      body.appendChild(pLine);
-
-      const rLine = document.createElement('div');
-      rLine.className = 'console-line';
-
-      switch (cmd) {
-        case 'help':
-          rLine.innerHTML = `
-            <div style="color: var(--accent-yellow); margin-bottom: 3px;">Telemetry & system commands available:</div>
-            <div>&bull; <span class="console-cmd-tag">about</span> - Identity summary & research goals</div>
-            <div>&bull; <span class="console-cmd-tag">skills</span> - Inspect verified toolstack & competencies</div>
-            <div>&bull; <span class="console-cmd-tag">projects</span> - Active hardware & software implementations</div>
-            <div>&bull; <span class="console-cmd-tag">notes</span> - Research publications & psychology essays</div>
-            <div>&bull; <span class="console-cmd-tag">education</span> - Institutional credentials & milestones</div>
-            <div>&bull; <span class="console-cmd-tag">telemetry</span> - Query live ESP32 & ECE carrier status</div>
-            <div>&bull; <span class="console-cmd-tag">creature</span> - Deploy cyber squirrel scout across ground</div>
-            <div>&bull; <span class="console-cmd-tag">contact</span> - Verified emails and network links</div>
-            <div>&bull; <span class="console-cmd-tag">clear</span> - Flush console buffer</div>
-          `;
-          break;
-        case 'about':
-          rLine.innerHTML = `
-            <div class="console-highlight">DHANANJAY A P &bull; UNDERGRADUATE RESEARCHER</div>
-            <div style="margin-bottom: 5px;">Undergraduate researcher at AWH Engineering College specializing in embedded firmware security, microcontrollers (ESP32), and autonomous agentic software development.</div>
-            <div style="margin-bottom: 5px;">Current research focuses on implementing cryptographic verification on resource-constrained hardware.</div>
-            <div style="color: var(--text-muted); font-size: 0.82rem;">Dedicated content strategist synthesizing technical concepts into authoritative narratives; active Isha Foundation volunteer.</div>
-          `;
-          break;
-        case 'skills':
-          rLine.innerHTML = `
-            <div style="color: var(--accent-yellow);">Technical Competency:</div>
-            <div>&bull; Languages: Python, Java, SQL, Embedded C/C++, HTML5, CSS3</div>
-            <div>&bull; Hardware: ESP32 Microcontrollers, Secure Boot V2, Flash Encryption, SPI/UART</div>
-            <div>&bull; AI Systems: Agentic Coding (Certified), Prompt Engineering, Autonomous Loops</div>
-            <div>&bull; Creative Media: Photography, Videography, Adobe Premiere, VN Video Editor, Technical Writing</div>
-          `;
-          break;
-        case 'projects':
-          rLine.innerHTML = `
-            <div>1. <span class="console-highlight">ESP32 Firmware Security</span>: Hardware encryption & side-channel defense.</div>
-            <div>2. <span class="console-highlight">Agentic Software Development</span>: Tool-augmented autonomous execution loops.</div>
-            <div>3. <span class="console-highlight">Java & SQL Backend</span>: Transaction-safe relational application infrastructure.</div>
-          `;
-          break;
-        case 'notes':
-        case 'blog':
-        case 'psychology':
-        case 'essay':
-        case 'learning':
-          rLine.innerHTML = `
-            <div style="color: var(--accent-orange); font-weight: 700; margin-bottom: 4px;">[RESEARCH NOTES &amp; ESSAYS]</div>
-            <div>&bull; <a href="the-art-of-learning.html" style="color: var(--accent-yellow); font-weight: bold;">The Art of Learning</a> (Memory enhancement &amp; 10 learning techniques) <span style="color:var(--text-subtle); font-size:0.75rem;">[View-Only]</span></div>
-            <div>&bull; <a href="fear-of-being-too-much.html" style="color: var(--accent-yellow); font-weight: bold;">The Fear of Being Too Much</a> (Gen Z, ambition &amp; self-censorship) <span style="color:var(--text-subtle); font-size:0.75rem;">[View-Only]</span></div>
-            <div>&bull; <a href="blog-post.html" style="color: var(--text-muted);">Securing the Connected Edge (ESP32)</a> <span style="color:var(--text-subtle); font-size:0.75rem;">[Publishing Soon]</span></div>
-          `;
-          break;
-        case 'education':
-          rLine.innerHTML = `
-            <div>&bull; <span class="console-highlight">AWH Engineering College</span>: B.Tech ECE (2026 - 2030)</div>
-            <div>&bull; <span class="console-highlight">LBS Centre</span>: Coursework in Java, HTML, CSS (2024)</div>
-            <div>&bull; <span class="console-highlight">Veda Vyasa Vidyalayam</span>: Secondary & Higher Secondary (2012 - 2026)</div>
-            <div>&bull; <span style="color: var(--accent-yellow);">Certification</span>: Agentic Coding Certified</div>
-          `;
-          break;
-        case 'telemetry':
-          rLine.innerHTML = `
-            <div style="color: var(--accent-green); font-family: monospace;">
-              [STATUS: NOMINAL] Carrier Frequency: 2.4 GHz | WiFi/BLE Enabled<br/>
-              eFuse Block 0: WRITE_PROTECTED | Flash Encryption: AES-256-XTS<br/>
-              Boot ROM Verification: ECDSA SHA-256 Validated | Packet Loss: 0.00%
-            </div>
-          `;
-          break;
-        case 'contact':
-          rLine.innerHTML = `
-            <div>Email: <a href="mailto:palathunkaldhananjay@gmail.com" style="color:var(--accent-orange);">palathunkaldhananjay@gmail.com</a></div>
-            <div>GitHub: <a href="https://github.com/dhananjayap" target="_blank" style="color:var(--accent-yellow);">github.com/dhananjayap</a></div>
-            <div>LinkedIn: <a href="https://www.linkedin.com/in/dhananjayap10" target="_blank" style="color:var(--accent-orange);">linkedin.com/in/dhananjayap10</a></div>
-            <div>Instagram: <a href="https://www.instagram.com/dhananjay_ap/" target="_blank" style="color:var(--accent-yellow);">instagram.com/dhananjay_ap</a></div>
-          `;
-          break;
-        case 'creature':
-        case 'squirrel':
-        case 'scout':
-        case 'pet':
-          triggerCreatureRun(true);
-          rLine.innerHTML = `
-            <div style="color:var(--accent-orange); font-weight:700;">[CYBER-CREATURE DEPLOYED]</div>
-            <div>The robotic flying squirrel scout is now scurrying across the ground track!</div>
-            <div style="color:var(--text-subtle); font-size:0.8rem;">Runs automatically every 60 seconds. Click on it to interact!</div>
-          `;
-          break;
-        case 'clear':
-          body.innerHTML = '';
-          return;
-        default:
-          rLine.innerHTML = `<span style="color: var(--accent-red);">Command '${cmd}' not recognized. Type <span class="console-cmd-tag">help</span> for available commands.</span>`;
-      }
-      body.appendChild(rLine);
-      body.scrollTop = body.scrollHeight;
-    }
-
-    // 13. Command Palette Modal (Ctrl + K)
-    function openCmdPalette() {
-      const overlay = document.getElementById('cmdOverlay');
-      overlay.style.display = 'flex';
-      const input = document.getElementById('cmdSearchInput');
-      input.value = '';
-      filterCmdList('');
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closeCmdPalette(e) {
-      const overlay = document.getElementById('cmdOverlay');
-      overlay.style.display = 'none';
-    }
-
-    document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        openCmdPalette();
-      }
-      if (e.key === 'Escape') {
-        closeCmdPalette();
-        closeDriveModal();
-      }
-    });
-
-    function filterCmdList(query) {
-      const q = query.toLowerCase();
-      document.querySelectorAll('#cmdList .cmd-item').forEach(item => {
-        const text = item.textContent.toLowerCase();
-        if (text.includes(q)) {
-          item.style.display = 'flex';
-        } else {
-          item.style.display = 'none';
-        }
-      });
-    }
-
-    function jumpTo(selector) {
-      closeCmdPalette();
-      const el = document.querySelector(selector);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // 14. Document & Drive Modal Functionality
-    function openDriveModal(fileId, title) {
-      const modal = document.getElementById('driveModal');
-      const frame = document.getElementById('driveFrame');
-      const titleEl = document.getElementById('modalTitle');
-      const csBox = document.getElementById('modalComingSoon');
-      
-      if (fileId.endsWith('.pdf')) {
-        titleEl.innerHTML = '<i class="fa-solid fa-file-pdf" style="color: var(--accent-red); margin-right: 6px;"></i> ' + title;
-        frame.style.display = 'block';
-        if (csBox) csBox.style.display = 'none';
-        frame.src = fileId;
-      } else if (fileId.endsWith('.html')) {
-        titleEl.innerHTML = '<i class="fa-solid fa-brain" style="color: var(--accent-orange); margin-right: 6px;"></i> ' + title + ' <span style="font-size:0.75rem; color:var(--accent-yellow); margin-left:8px;">[VIEW-ONLY SECURED]</span>';
-        frame.style.display = 'block';
-        if (csBox) csBox.style.display = 'none';
-        frame.src = fileId;
-      } else if (fileId.startsWith('YOUR_')) {
-        // Unpublished Document / Paper Screen with Sorry Creature
-        titleEl.innerHTML = '<i class="fa-solid fa-clock" style="color: var(--accent-yellow); margin-right: 6px;"></i> ' + title + ' // PENDING PUBLICATION';
-        frame.style.display = 'none';
-        frame.src = '';
-        if (csBox) {
-          csBox.style.display = 'flex';
-          const titleTarget = document.getElementById('csDocTitle');
-          if (titleTarget) titleTarget.textContent = title;
-        }
-      } else {
-        titleEl.innerHTML = '<i class="fa-brands fa-google-drive" style="color: var(--accent-yellow); margin-right: 6px;"></i> ' + title;
-        frame.style.display = 'block';
-        if (csBox) csBox.style.display = 'none';
-        frame.src = 'https://drive.google.com/file/d/' + fileId + '/preview';
-      }
-      modal.style.display = 'flex';
-    }
-
-    function closeDriveModal() {
-      const modal = document.getElementById('driveModal');
-      const frame = document.getElementById('driveFrame');
-      const csBox = document.getElementById('modalComingSoon');
-      if (frame) frame.src = '';
-      if (csBox) csBox.style.display = 'none';
-      if (modal) modal.style.display = 'none';
-    }
-
-    // 15. Toast & Copy Email
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toastMsg');
-      toastMsg.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2800);
-    }
-
-    function copyContact() {
-      const email = 'palathunkaldhananjay@gmail.com';
-      navigator.clipboard.writeText(email).then(() => {
-        showToast('Copied: ' + email);
-      }).catch(() => {
-        showToast('Email: ' + email);
-      });
-    }
-
-    // 16. KaTeX Math Render on DOM Ready
-    document.addEventListener("DOMContentLoaded", function() {
-      if (typeof renderMathInElement !== 'undefined') {
-        renderMathInElement(document.body, {
-          delimiters: [
-            {left: '$$', right: '$$', display: true},
-            {left: '$', right: '$', display: false},
-            {left: '\\(', right: '\\)', display: false},
-            {left: '\\[', right: '\\]', display: true}
-          ]
-        });
-      }
-    });
-
-    // 17. Interactive Ground Creature Runner (10s Reappear Interval)
-    let isCreatureRunning = false;
-    let creatureTimer = null;
-    let bubbleTimeout = null;
-    const CREATURE_RUN_MS = 9000;      // 9 seconds across viewport
-    const CREATURE_REAPPEAR_MS = 10000; // 10 seconds interval
-
-    const creaturePhrases = [
-      "⚡ ESP32 Firmware: Secure!",
-      "🐾 Scurrying along the Kozhikode node...",
-      "🔒 Hardware Root-of-Trust: 100% OK!",
-      "⚙️ Cyber Flying Squirrel on Ground Patrol!",
-      "🚀 Agentic loops active & executing!",
-      "✨ Hi from Dhananjay's site!"
-    ];
-
-    function triggerCreatureRun(isManual = false) {
-      const runner = document.getElementById('creatureRunner');
-      if (!runner) return;
-      if (isCreatureRunning && !isManual) return;
-
-      if (creatureTimer) clearTimeout(creatureTimer);
-
-      isCreatureRunning = true;
-      runner.style.animationPlayState = 'running';
-      runner.classList.remove('active', 'scared');
-      void runner.offsetWidth; // Force CSS reflow
-      runner.classList.add('active');
-
-      if (isManual) {
-        showToast("🐾 Cyber Scout deployed across ground!");
-      }
-
-      setTimeout(() => {
-        runner.classList.remove('active');
-        isCreatureRunning = false;
-        // Reappear every 10 seconds!
-        creatureTimer = setTimeout(() => {
-          triggerCreatureRun();
-        }, CREATURE_REAPPEAR_MS);
-      }, CREATURE_RUN_MS);
-    }
-
-    function handleCreatureClick(e) {
-      e.stopPropagation();
-      const runner = document.getElementById('creatureRunner');
-      const bubble = document.getElementById('creatureBubble');
-      if (!runner || !bubble) return;
-
-      playCreatureSound();
-
-      // Pause movement so visitor can read speech bubble directly on creature's head
-      runner.style.animationPlayState = 'paused';
-
-      // Perform backflip hop
-      runner.classList.add('scared');
-      setTimeout(() => runner.classList.remove('scared'), 650);
-
-      // Random dialog on head
-      const phrase = creaturePhrases[Math.floor(Math.random() * creaturePhrases.length)];
-      bubble.textContent = phrase;
-      bubble.classList.add('show');
-
-      if (bubbleTimeout) clearTimeout(bubbleTimeout);
-      bubbleTimeout = setTimeout(() => {
-        bubble.classList.remove('show');
-        runner.style.animationPlayState = 'running';
-      }, 2600);
-
-      showToast(phrase);
-    }
-
-    function playCreatureSound() {
-      try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
-        const ctx = new AudioContext();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(1040, ctx.currentTime + 0.12);
-        osc.frequency.exponentialRampToValueAtTime(1450, ctx.currentTime + 0.22);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.26);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.28);
-      } catch (err) {}
-    }
-
-    // Initial appearance 1.5s after load, then every 10 seconds after each run
-    setTimeout(() => {
-      triggerCreatureRun();
-    }, 1500);
-  </script>
+  <script defer src="js/portfolio.js"></script>
 
   <!-- Interactive Cyber Creature Runner (Ground Patrol) -->
   <div class="creature-track" id="creatureTrack">
-    <div class="creature-runner" id="creatureRunner" onclick="handleCreatureClick(event)" title="Click to interact with Cyber Squirrel!">
+    <div class="creature-runner" id="creatureRunner" title="Click to interact with Cyber Squirrel!">
       <div class="creature-bubble" id="creatureBubble">⚡ ALL SYSTEMS NOMINAL!</div>
       <img src="creature.png" alt="Cyber Creature Scout" class="creature-sprite" />
     </div>

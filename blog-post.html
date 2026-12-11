@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob:; frame-src 'self' https://drive.google.com; object-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
   <title>Securing the Connected Edge: ESP32 Security &mdash; DHANANJAY A P</title>
   <link rel="icon" type="image/png" href="profile.png">
   
@@ -12,12 +14,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   
   <!-- KaTeX for LaTeX Math -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
 
   <style>
     :root {
@@ -601,7 +603,7 @@
         <i class="fa-solid fa-arrow-left"></i>
         <span>Back to Home & CV</span>
       </a>
-      <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">
+      <button class="theme-toggle" id="themeBtn">
         <i class="fa-solid fa-moon"></i>
         <span id="themeText">Dark</span>
       </button>
@@ -643,141 +645,11 @@
     <p>&copy; 2026 DHANANJAY A P &bull; Research notes published on GitHub Pages.</p>
   </footer>
 
-  <script>
-    // Theme toggle
-    function toggleTheme() {
-      const current = document.body.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.body.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      
-      const themeText = document.getElementById('themeText');
-      const themeIcon = document.querySelector('#themeBtn i');
-      if (next === 'dark') {
-        themeText.textContent = 'Light';
-        themeIcon.className = 'fa-solid fa-sun';
-      } else {
-        themeText.textContent = 'Dark';
-        themeIcon.className = 'fa-solid fa-moon';
-      }
-    }
-
-    (function() {
-      const saved = localStorage.getItem('theme') || 'light';
-      if (saved === 'dark') {
-        document.body.setAttribute('data-theme', 'dark');
-        document.getElementById('themeText').textContent = 'Light';
-        document.querySelector('#themeBtn i').className = 'fa-solid fa-sun';
-      }
-    })();
-
-    // Article reading progress bar
-    window.addEventListener('scroll', () => {
-      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const bar = document.getElementById('progressBar');
-      if (bar) bar.style.width = scrolled + '%';
-    });
-
-    // Auto-render math
-    document.addEventListener("DOMContentLoaded", function() {
-      if (typeof renderMathInElement !== 'undefined') {
-        renderMathInElement(document.body, {
-          delimiters: [
-            {left: '$$', right: '$$', display: true},
-            {left: '$', right: '$', display: false},
-            {left: '\\(', right: '\\)', display: false},
-            {left: '\\[', right: '\\]', display: true}
-          ]
-        });
-      }
-    });
-
-    // Interactive Ground Creature Runner (10s Interval)
-    let isCreatureRunning = false;
-    let creatureTimer = null;
-    let bubbleTimeout = null;
-    const CREATURE_RUN_MS = 9000;
-    const CREATURE_REAPPEAR_MS = 10000;
-
-    const creaturePhrases = [
-      "⚡ Firmware Integrity: Verified!",
-      "🐾 Scurrying along the research post...",
-      "🔒 ESP32 Security Audit: 100% OK!",
-      "⚙️ Cyber Flying Squirrel on Ground Patrol!",
-      "📖 Happy reading Dhananjay's note!"
-    ];
-
-    function triggerCreatureRun() {
-      const runner = document.getElementById('creatureRunner');
-      if (!runner || isCreatureRunning) return;
-
-      if (creatureTimer) clearTimeout(creatureTimer);
-
-      isCreatureRunning = true;
-      runner.style.animationPlayState = 'running';
-      runner.classList.remove('active', 'scared');
-      void runner.offsetWidth;
-      runner.classList.add('active');
-
-      setTimeout(() => {
-        runner.classList.remove('active');
-        isCreatureRunning = false;
-        creatureTimer = setTimeout(triggerCreatureRun, CREATURE_REAPPEAR_MS);
-      }, CREATURE_RUN_MS);
-    }
-
-    function handleCreatureClick(e) {
-      e.stopPropagation();
-      const runner = document.getElementById('creatureRunner');
-      const bubble = document.getElementById('creatureBubble');
-      if (!runner || !bubble) return;
-
-      playCreatureSound();
-
-      runner.style.animationPlayState = 'paused';
-      runner.classList.add('scared');
-      setTimeout(() => runner.classList.remove('scared'), 650);
-
-      const phrase = creaturePhrases[Math.floor(Math.random() * creaturePhrases.length)];
-      bubble.textContent = phrase;
-      bubble.classList.add('show');
-
-      if (bubbleTimeout) clearTimeout(bubbleTimeout);
-      bubbleTimeout = setTimeout(() => {
-        bubble.classList.remove('show');
-        runner.style.animationPlayState = 'running';
-      }, 2600);
-    }
-
-    function playCreatureSound() {
-      try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
-        const ctx = new AudioContext();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(1040, ctx.currentTime + 0.12);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.27);
-      } catch (err) {}
-    }
-
-    setTimeout(() => {
-      triggerCreatureRun();
-    }, 1500);
-  </script>
+  <script defer src="js/blog-post.js"></script>
 
   <!-- Interactive Cyber Creature Runner (Ground Patrol) -->
   <div class="creature-track" id="creatureTrack">
-    <div class="creature-runner" id="creatureRunner" onclick="handleCreatureClick(event)" title="Click to interact with Cyber Squirrel!">
+    <div class="creature-runner" id="creatureRunner" title="Click to interact with Cyber Squirrel!">
       <div class="creature-bubble" id="creatureBubble">⚡ FIRMWARE VERIFIED!</div>
       <img src="creature.png" alt="Cyber Creature Scout" class="creature-sprite" />
     </div>
