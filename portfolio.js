@@ -512,6 +512,7 @@
         rLine.innerHTML = `
           <div>1. <span class="console-highlight">BeProd (66-Day Habit PWA)</span>: Offline-first habit reset &amp; streak tracker with Firebase sync, QR friend invites &amp; Service Worker (<a href="https://beprod-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-yellow);">Live Website</a>).</div>
           <div>2. <span class="console-highlight">Truth &amp; Dare Party</span>: 100% offline neon party PWA with 290+ prompts, Web Audio API SFX &amp; smart cooldowns (<a href="https://dhananjayap.github.io/truth-and-dare-party/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-yellow);">Live Website</a> &bull; <a href="https://github.com/dhananjayap/truth-and-dare-party" target="_blank" rel="noopener noreferrer" style="color:var(--accent-orange);">GitHub</a>).</div>
+          <div>3. <span class="console-highlight">SURAKSHA Band V1 (YIP 9.0)</span>: ESP32 smart worker safety wearable with MPU6050 fall detection, MAX30102 heart rate, NEO-6M GPS, LoRa gateway &amp; 3D/AR viewer.</div>
         `;
         break;
       case 'notes':
