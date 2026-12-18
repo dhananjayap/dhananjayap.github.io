@@ -510,10 +510,8 @@
         break;
       case 'projects':
         rLine.innerHTML = `
-          <div>1. <span class="console-highlight">ESP32 Firmware Security</span>: Hardware encryption &amp; side-channel defense.</div>
-          <div>2. <span class="console-highlight">Agentic Software Development</span>: Tool-augmented autonomous execution loops.</div>
-          <div>3. <span class="console-highlight">BeProd (66-Day Habit PWA)</span>: Offline-first streak tracker with Firebase sync, QR friend invites &amp; Service Worker.</div>
-          <div>4. <span class="console-highlight">Java &amp; SQL Backend</span>: Transaction-safe relational application infrastructure.</div>
+          <div>1. <span class="console-highlight">BeProd (66-Day Habit PWA)</span>: Offline-first habit reset &amp; streak tracker with Firebase sync, QR friend invites &amp; Service Worker (<a href="https://beprod-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-yellow);">Live Website</a>).</div>
+          <div>2. <span class="console-highlight">Truth &amp; Dare Party</span>: 100% offline neon party PWA with 290+ prompts, Web Audio API SFX &amp; smart cooldowns (<a href="https://dhananjayap.github.io/truth-and-dare-party/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-yellow);">Live Website</a> &bull; <a href="https://github.com/dhananjayap/truth-and-dare-party" target="_blank" rel="noopener noreferrer" style="color:var(--accent-orange);">GitHub</a>).</div>
         `;
         break;
       case 'notes':

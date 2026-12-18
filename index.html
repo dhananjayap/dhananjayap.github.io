@@ -2404,81 +2404,21 @@
       <!-- Category Filter Pills -->
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="all">
-          <i class="fa-solid fa-layer-group"></i> All Works (4)
+          <i class="fa-solid fa-layer-group"></i> All Projects (2)
         </button>
-        <button class="filter-btn" data-filter="iot">
-          <i class="fa-solid fa-microchip"></i> Hardware & ESP32
+        <button class="filter-btn" data-filter="pwa">
+          <i class="fa-solid fa-fire"></i> Productivity &amp; PWA
         </button>
-        <button class="filter-btn" data-filter="ai">
-          <i class="fa-solid fa-robot"></i> Agentic AI Systems
-        </button>
-        <button class="filter-btn" data-filter="web">
-          <i class="fa-solid fa-code"></i> Web &amp; Software Systems
+        <button class="filter-btn" data-filter="game">
+          <i class="fa-solid fa-gamepad"></i> Interactive Web Games
         </button>
       </div>
 
       <!-- 3D Cursor-Tracking Cards Grid -->
       <div class="cards-grid" id="cardsGrid">
 
-        <!-- Work 1 -->
-        <article class="tilt-card" data-category="iot">
-          <div>
-            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.85rem;">
-              <span class="card-badge" style="margin-bottom: 0;">Primary Research Track</span>
-              <span class="card-badge" style="margin-bottom: 0; background: rgba(255, 183, 3, 0.12); color: var(--accent-yellow); border-color: rgba(255, 183, 3, 0.3);">
-                <i class="fa-solid fa-clock"></i> Notes Soon
-              </span>
-            </div>
-            <h3 class="card-title">ESP32 Embedded Systems & Hardware Security</h3>
-            <p class="card-desc">
-              Investigation into secure boot chains, hardware encryption coprocessors, flash memory dump prevention, 
-              and side-channel timing attack mitigation in production IoT sensor deployments.
-            </p>
-            <div class="card-tags">
-              <span class="tag-item">#ESP32</span>
-              <span class="tag-item">#HardwareSecurity</span>
-              <span class="tag-item">#IoT</span>
-              <span class="tag-item">#EmbeddedC</span>
-            </div>
-          </div>
-          <div class="card-actions">
-            <button class="btn btn-primary" data-drive-modal="YOUR_RESEARCH_PAPER_DRIVE_ID" data-drive-title="ESP32 Hardware Security Research Paper">
-              <i class="fa-brands fa-google-drive"></i> Preview Paper (Drive)
-            </button>
-            <a href="blog-post.html" class="btn btn-outline">
-              <i class="fa-solid fa-book-open"></i> Read Note (Publishing Soon)
-            </a>
-          </div>
-        </article>
-
-        <!-- Work 2 -->
-        <article class="tilt-card" data-category="ai">
-          <div>
-            <span class="card-badge">Autonomous AI Systems</span>
-            <h3 class="card-title">Agentic Software Development & Prompt Engineering</h3>
-            <p class="card-desc">
-              Engineering autonomous LLM execution loops, tool orchestration pipelines, and structured prompting frameworks. 
-              Certified in Agentic Coding with practical integrations for complex engineering tasks.
-            </p>
-            <div class="card-tags">
-              <span class="tag-item">#AgenticAI</span>
-              <span class="tag-item">#PromptEngineering</span>
-              <span class="tag-item">#Python</span>
-              <span class="tag-item">#AutonomousLoops</span>
-            </div>
-          </div>
-          <div class="card-actions">
-            <button class="btn btn-primary" data-drive-modal="YOUR_PROJECT_REPORT_DRIVE_ID" data-drive-title="Agentic Coding & System Architecture Documentation">
-              <i class="fa-brands fa-google-drive"></i> View Report (Drive)
-            </button>
-            <a href="https://github.com/dhananjayap" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              <i class="fa-brands fa-github"></i> Repository
-            </a>
-          </div>
-        </article>
-
-        <!-- Work 3: BeProd PWA -->
-        <article class="tilt-card" data-category="web">
+        <!-- Work 1: BeProd PWA -->
+        <article class="tilt-card" data-category="pwa">
           <div>
             <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.85rem;">
               <span class="card-badge" style="margin-bottom: 0;">Full-Stack PWA</span>
@@ -2500,38 +2440,44 @@
             </div>
           </div>
           <div class="card-actions">
-            <a href="https://github.com/dhananjayap" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <a href="https://beprod-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Website
+            </a>
+            <a href="https://github.com/dhananjayap" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               <i class="fa-brands fa-github"></i> Repository
             </a>
-            <button class="btn btn-outline" data-drive-modal="YOUR_BEPROD_REPORT_ID" data-drive-title="BeProd PWA Architecture &amp; System Documentation">
-              <i class="fa-brands fa-google-drive"></i> Project Docs
-            </button>
           </div>
         </article>
 
-        <!-- Work 4 -->
-        <article class="tilt-card" data-category="web">
+        <!-- Work 2: Truth & Dare Party -->
+        <article class="tilt-card" data-category="game">
           <div>
-            <span class="card-badge">Systems & Relational DB</span>
-            <h3 class="card-title">Full-Stack Application Development with Java & SQL</h3>
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.85rem;">
+              <span class="card-badge" style="margin-bottom: 0;">Offline Party PWA</span>
+              <span class="card-badge" style="margin-bottom: 0; background: rgba(255, 183, 3, 0.12); color: var(--accent-yellow); border-color: rgba(255, 183, 3, 0.35);">
+                <i class="fa-solid fa-gamepad"></i> 290+ Prompts
+              </span>
+            </div>
+            <h3 class="card-title">Truth &amp; Dare Party &mdash; Endless Edition</h3>
             <p class="card-desc">
-              Constructed modular backend systems leveraging core Java object-oriented principles, prepared SQL relational databases, 
-              and responsive front-end interfaces developed through LBS Centre coursework.
+              An electrifying, 100% offline neon-party web app &amp; PWA featuring smart anti-repetition turn cooldowns, 
+              a real-time holographic suspense spotlight with Web Audio API synthesized sound effects, haptic feedback, 
+              290+ curated challenges, countdown timers, Text-to-Speech, and end-of-party superlative recaps.
             </p>
             <div class="card-tags">
-              <span class="tag-item">#Java</span>
-              <span class="tag-item">#SQL</span>
               <span class="tag-item">#HTML5</span>
-              <span class="tag-item">#CSS3</span>
+              <span class="tag-item">#WebAudioAPI</span>
+              <span class="tag-item">#PWA</span>
+              <span class="tag-item">#JavaScript</span>
             </div>
           </div>
           <div class="card-actions">
-            <a href="https://github.com/dhananjayap" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              <i class="fa-brands fa-github"></i> View Repositories
+            <a href="https://github.com/dhananjayap/truth-and-dare-party" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-brands fa-github"></i> GitHub Repository
             </a>
-            <button class="btn btn-outline" data-copy-contact="true">
-              <i class="fa-regular fa-envelope"></i> Contact Me
-            </button>
+            <a href="https://dhananjayap.github.io/truth-and-dare-party/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Website
+            </a>
           </div>
         </article>
 
@@ -2831,7 +2777,7 @@
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">PDF Modal</span>
         </div>
         <div class="cmd-item" data-jump="#works">
-          <div class="cmd-item-title"><i class="fa-solid fa-microchip"></i> Engineering Works & Projects (incl. BeProd)</div>
+          <div class="cmd-item-title"><i class="fa-solid fa-microchip"></i> Projects: BeProd &amp; Truth &amp; Dare Party</div>
           <span style="font-family: var(--font-mono); font-size: 0.72rem;">#works</span>
         </div>
         <div class="cmd-item" data-jump="#console">
