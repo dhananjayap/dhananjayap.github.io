@@ -510,9 +510,10 @@
         break;
       case 'projects':
         rLine.innerHTML = `
-          <div>1. <span class="console-highlight">ESP32 Firmware Security</span>: Hardware encryption & side-channel defense.</div>
+          <div>1. <span class="console-highlight">ESP32 Firmware Security</span>: Hardware encryption &amp; side-channel defense.</div>
           <div>2. <span class="console-highlight">Agentic Software Development</span>: Tool-augmented autonomous execution loops.</div>
-          <div>3. <span class="console-highlight">Java & SQL Backend</span>: Transaction-safe relational application infrastructure.</div>
+          <div>3. <span class="console-highlight">BeProd (66-Day Habit PWA)</span>: Offline-first streak tracker with Firebase sync, QR friend invites &amp; Service Worker.</div>
+          <div>4. <span class="console-highlight">Java &amp; SQL Backend</span>: Transaction-safe relational application infrastructure.</div>
         `;
         break;
       case 'notes':
