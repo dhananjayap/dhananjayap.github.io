@@ -503,9 +503,10 @@
         rLine.innerHTML = `
           <div style="color: var(--accent-yellow);">Technical Competency:</div>
           <div>&bull; Languages: Python, Java, SQL, Embedded C/C++, HTML5, CSS3</div>
-          <div>&bull; Hardware: ESP32 Microcontrollers, Secure Boot V2, Flash Encryption, SPI/UART</div>
-          <div>&bull; AI Systems: Agentic Coding (Certified), Prompt Engineering, Autonomous Loops</div>
-          <div>&bull; Creative Media: Photography, Videography, Adobe Premiere, VN Video Editor, Technical Writing</div>
+          <div>&bull; Hardware &amp; IoT: ESP32 SoC, Sensor Interfacing, Embedded Systems Fundamentals, Secure Boot V2, Flash Encryption, SPI/UART</div>
+          <div>&bull; Cybersecurity: Cybersecurity Fundamentals, Linux-based Environments (Learning)</div>
+          <div>&bull; AI Systems: Agentic Coding (Certified), On-Device RAG &amp; Gemma, Prompt Engineering, Autonomous Loops</div>
+          <div>&bull; Creative Media: Photography, Videography, Adobe Premiere Pro, VN Video Editor, PowerPoint, Technical Writing</div>
         `;
         break;
       case 'projects':
