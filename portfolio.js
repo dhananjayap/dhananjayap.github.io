@@ -155,12 +155,12 @@
 
   // 6. Kinetic Typewriter Title
   const typewriterPhrases = [
-    'Researcher & Content Strategist',
-    'B.Tech ECE Student &bull; AWH Engineering',
-    'Aspiring Cybersecurity Professional',
-    'ESP32 & Hardware Security Researcher',
-    'Certified Agentic Software Developer',
-    'Active Isha Foundation Volunteer'
+    'ECE Undergraduate &bull; Multidisciplinary Technology',
+    'B.Tech ECE Student &bull; AWH Engineering (KTU)',
+    'Innovation, Research &amp; IoT Exploration',
+    'YIP 9.0 K-DISC Shortlisted Innovator',
+    'Cybersecurity &amp; AI Systems Learner',
+    'Isha Foundation Volunteer'
   ];
   let tPhraseIdx = 0;
   let tCharIdx = 0;
@@ -493,26 +493,27 @@
         break;
       case 'about':
         rLine.innerHTML = `
-          <div class="console-highlight">DHANANJAY A P &bull; UNDERGRADUATE RESEARCHER</div>
-          <div style="margin-bottom: 5px;">Undergraduate researcher at AWH Engineering College specializing in embedded firmware security, microcontrollers (ESP32), and autonomous agentic software development.</div>
-          <div style="margin-bottom: 5px;">Current research focuses on implementing cryptographic verification on resource-constrained hardware.</div>
-          <div style="color: var(--text-muted); font-size: 0.82rem;">Dedicated content strategist synthesizing technical concepts into authoritative narratives; active Isha Foundation volunteer.</div>
+          <div class="console-highlight">DHANANJAY A P &bull; ECE UNDERGRADUATE</div>
+          <div style="margin-bottom: 5px;">Electronics and Communication Engineering undergraduate at AWH Engineering College (KTU 2024 Scheme) exploring electronics, software development, cybersecurity, AI, and IoT.</div>
+          <div style="margin-bottom: 5px;">YIP 9.0 (K-DISC) Shortlisted innovator (SURAKSHA Wearable), Google DevFest Kozhikode 2026 &amp; IEDC Thrissur Summit 2026 participant.</div>
+          <div style="color: var(--text-muted); font-size: 0.82rem;">Active Isha Foundation volunteer focused on turning real-world challenges into practical technology-driven solutions.</div>
         `;
         break;
       case 'skills':
         rLine.innerHTML = `
           <div style="color: var(--accent-yellow);">Technical Competency:</div>
-          <div>&bull; Languages: Python, Java, SQL, Embedded C/C++, HTML5, CSS3</div>
-          <div>&bull; Hardware: ESP32 Microcontrollers, Secure Boot V2, Flash Encryption, SPI/UART</div>
-          <div>&bull; AI Systems: Agentic Coding (Certified), Prompt Engineering, Autonomous Loops</div>
-          <div>&bull; Creative Media: Photography, Videography, Adobe Premiere, VN Video Editor, Technical Writing</div>
+          <div>&bull; Programming &amp; Web: Python, Java, HTML5, CSS3, SQL</div>
+          <div>&bull; Electronics &amp; IoT: ESP32, Sensor Interfacing, Embedded Systems Fundamentals</div>
+          <div>&bull; Cybersecurity &amp; AI: Cybersecurity Fundamentals, Linux (learning), On-Device RAG &amp; Gemma, Agentic Coding</div>
+          <div>&bull; Creative Tools: PowerPoint, VN Video Editor, Adobe Premiere Pro, Photography, Videography</div>
         `;
         break;
       case 'projects':
         rLine.innerHTML = `
           <div>1. <span class="console-highlight">BeProd (66-Day Habit PWA)</span>: Offline-first habit reset &amp; streak tracker with Firebase sync, QR friend invites &amp; Service Worker (<a href="https://beprod-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-yellow);">Live Website</a>).</div>
           <div>2. <span class="console-highlight">Truth &amp; Dare Party</span>: 100% offline neon party PWA with 290+ prompts, Web Audio API SFX &amp; smart cooldowns (<a href="https://dhananjayap.github.io/truth-and-dare-party/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-yellow);">Live Website</a> &bull; <a href="https://github.com/dhananjayap/truth-and-dare-party" target="_blank" rel="noopener noreferrer" style="color:var(--accent-orange);">GitHub</a>).</div>
-          <div>3. <span class="console-highlight">SURAKSHA Band V1 (YIP 9.0 Submitted Idea)</span>: ESP32 smart worker safety wearable concept with MPU6050 fall detection, MAX30102 heart rate, NEO-6M GPS, LoRa gateway &amp; 3D/AR viewer (<a href="https://dhananjayap.github.io/surakshaband/SURAKSHA_3D_AR_Viewer.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-yellow);">Live Website</a> &bull; <a href="https://github.com/dhananjayap/surakshaband" target="_blank" rel="noopener noreferrer" style="color:var(--accent-orange);">GitHub</a>).</div>
+          <div>3. <span class="console-highlight">SURAKSHA Wearable (YIP 9.0 &bull; K-DISC Shortlisted)</span>: Compact ESP32 safety wearable concept for heartbeat, fall, fatigue, SOS &amp; location monitoring (<a href="https://dhananjayap.github.io/surakshaband/SURAKSHA_3D_AR_Viewer.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-yellow);">Live Website</a> &bull; <a href="https://github.com/dhananjayap/surakshaband" target="_blank" rel="noopener noreferrer" style="color:var(--accent-orange);">GitHub</a>).</div>
+          <div>4. <span class="console-highlight">ANNADATA (Concept)</span>: Digital agricultural marketplace connecting farmers &amp; buyers via pre-harvest listings, live bidding &amp; IVR accessibility.</div>
         `;
         break;
       case 'notes':
@@ -529,10 +530,12 @@
         break;
       case 'education':
         rLine.innerHTML = `
-          <div>&bull; <span class="console-highlight">AWH Engineering College</span>: B.Tech ECE (2026 - 2030)</div>
+          <div>&bull; <span class="console-highlight">AWH Engineering College</span>: B.Tech ECE (KTU 2024 Scheme, 2026 - 2030)</div>
+          <div>&bull; <span class="console-highlight">Google DevFest Kozhikode 2026</span>: Participant &bull; AI, Cybersecurity, On-Device RAG &amp; Gemma</div>
+          <div>&bull; <span class="console-highlight">IEDC Thrissur Summit 2026</span>: Participant &bull; Innovation Summit &amp; ESP32 IoT Workshop</div>
           <div>&bull; <span class="console-highlight">LBS Centre</span>: Coursework in Java, HTML, CSS (2024)</div>
-          <div>&bull; <span class="console-highlight">Veda Vyasa Vidyalayam</span>: Secondary & Higher Secondary (2012 - 2026)</div>
-          <div>&bull; <span style="color: var(--accent-yellow);">Certification</span>: Agentic Coding Certified</div>
+          <div>&bull; <span class="console-highlight">Veda Vyasa Vidyalayam</span>: Secondary &amp; Higher Secondary (2012 - 2026)</div>
+          <div>&bull; <span style="color: var(--accent-yellow);">Volunteering</span>: Isha Foundation Volunteer</div>
         `;
         break;
       case 'telemetry':
